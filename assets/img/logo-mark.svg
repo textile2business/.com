@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="T2B, Textile2Business">
-  <rect width="64" height="64" rx="12" fill="#1d3a6b"/>
-  <g stroke="#ffffff" stroke-opacity=".10" stroke-width="2">
-    <path d="M0 10H64M0 22H64M0 34H64M0 46H64M0 58H64"/>
-    <path d="M10 0V64M22 0V64M34 0V64M46 0V64M58 0V64"/>
-  </g>
-  <rect x="6" y="50" width="52" height="4" rx="2" fill="#c9a227"/>
-  <text x="32" y="41" text-anchor="middle" font-family="Merriweather, Georgia, 'DejaVu Serif', serif" font-weight="900" font-size="24" fill="#ffffff">T<tspan fill="#e0533f">2</tspan>B</text>
-</svg>
