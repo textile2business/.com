@@ -1,0 +1,30 @@
+# Makes a square share image for each new post (used by Facebook, LinkedIn
+# and Instagram auto-posting). Runs whenever a post is added or changed.
+name: Make social images
+on:
+  push:
+    branches: [main]
+    paths: ["_posts/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: social-images
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python .github/scripts/make_social_images.py
+      - name: Commit new images
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/social _posts
+            git commit -m "Add social share images"
+            git push
+          fi

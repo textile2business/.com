@@ -4,6 +4,7 @@ title: "EU Digital Product Passport for textiles: where things stand"
 date: 2026-12-10 15:30:00 +0600
 category: UK and EU Market
 summary: "The EU's passport registry is live, but textile rules are still being written. Here is what suppliers should know now."
+image: /assets/social/2026-12-10-eu-digital-product-passport-textiles.jpg
 ---
 The European Union is introducing a **Digital Product Passport (DPP)**: a digital record, usually reached by scanning a QR code, that holds information about a product's materials, origin, repairability and recycling. Textiles and clothing are among the first product groups expected to need one.
 

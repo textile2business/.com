@@ -1,0 +1,8 @@
+{% assign s = site.social %}{% if s.linkedin != "" or s.facebook != "" or s.instagram != "" or s.youtube != "" or s.x != "" %}
+<div class="box follow">
+  <h3>Follow Textile2Business</h3>
+  <p>Get our daily news and guides in your social feed.</p>
+  {% include social-icons.html %}
+  <a href="{{ '/social/' | relative_url }}">See our latest social posts →</a>
+</div>
+{% endif %}

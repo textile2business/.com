@@ -4,6 +4,7 @@ title: "Incoterms explained for apparel buyers: FOB, CIF and DDP"
 date: 2026-12-10 10:00:00 +0600
 category: Sourcing Guides
 summary: "Three shipping terms you will see on almost every garment quotation, and what each one means for cost and risk."
+image: /assets/social/2026-12-10-incoterms-explained-fob-cif-ddp.jpg
 ---
 When a factory sends you a price, it will usually add a shipping term such as **FOB Chattogram** or **DDP London**. These are **Incoterms**, standard trade rules published by the International Chamber of Commerce. The current version is Incoterms 2020. Each term explains who pays for transport, insurance and customs, and at what point the risk passes from seller to buyer.
 

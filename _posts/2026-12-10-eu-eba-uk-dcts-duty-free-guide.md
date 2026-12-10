@@ -4,6 +4,7 @@ title: "EBA and DCTS explained: how Bangladeshi clothing enters Europe and the U
 date: 2026-12-10 14:00:00 +0600
 category: UK and EU Market
 summary: "A plain guide to the EU's Everything But Arms scheme and the UK's Developing Countries Trading Scheme."
+image: /assets/social/2026-12-10-eu-eba-uk-dcts-duty-free-guide.jpg
 ---
 One of the main reasons European and British brands buy clothing from Bangladesh is that it can enter their markets **without import duty**. Two trade schemes make this possible.
 

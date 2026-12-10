@@ -4,6 +4,7 @@ title: "The EU now bans large companies from destroying unsold clothes"
 date: 2026-12-10 12:30:00 +0600
 category: Sustainability
 summary: "Since July 2026, large companies can no longer destroy unsold apparel, accessories and footwear in the EU."
+image: /assets/social/2026-12-10-eu-ban-destroying-unsold-clothing.jpg
 ---
 Since **19 July 2026**, large companies in the European Union have been **banned from destroying unsold clothing**, clothing accessories and footwear. The rule comes from Article 25 of the **Ecodesign for Sustainable Products Regulation (ESPR)**, Regulation (EU) 2024/1781 ([DPP Atlas](https://dppatlas.eu/insights/dpp-update-october-2026)).
 

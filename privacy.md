@@ -30,6 +30,10 @@ We do not sell your personal information.
 
 Our newsletter is managed by a third-party email service, which stores subscribers' email addresses on our behalf and processes them under its own privacy policy. We only use your email address to send you the newsletter.
 
+## Social media
+
+We share our articles on social networks such as LinkedIn, Facebook and Instagram. Our [Social media](/social/) page shows content from those networks (for example a Facebook Page feed or an Instagram feed). When you view that page, those services may set cookies or collect information under their own privacy policies.
+
 ## Advertising and cookies
 
 We may show advertisements on this website, including through **Google AdSense**. If we do:

@@ -4,6 +4,7 @@ title: "Bangladesh raises garment workers' minimum wage to Tk 17,500 after weeks
 date: 2026-12-10 18:00:00 +0600
 category: Industry News
 summary: "The wage board agreed a new monthly minimum of 17,500 taka, up from 12,500, taking effect in December after protests disrupted factories."
+image: /assets/social/2026-12-10-bangladesh-garment-minimum-wage-17500-taka.jpg
 ---
 Bangladesh's garment wage board has agreed a new minimum monthly wage of **17,500 taka (about $136)** for garment workers, up from **12,500 taka**, [Al Jazeera reported on 25 November 2026](https://www.aljazeera.com/news/2026/11/25/bangladesh-garment-workers-win-36-pay-rise-after-weeks-of-protest).
 

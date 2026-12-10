@@ -4,6 +4,7 @@ title: "UN defers Bangladesh's LDC graduation to November 2029"
 date: 2026-12-10 16:30:00 +0600
 category: Bangladesh RMG
 summary: "Bangladesh now has three more years before leaving Least Developed Country status, a change that matters for duty-free garment access."
+image: /assets/social/2026-12-10-bangladesh-ldc-graduation-deferred-2029.jpg
 ---
 The UN General Assembly has approved a **three-year postponement** of Bangladesh's graduation from Least Developed Country (LDC) status. Instead of graduating on 24 November 2026, Bangladesh will now graduate in **November 2029**, [Prothom Alo reported on 30 October 2026](https://en.prothomalo.com/bangladesh/addcsizr3s). Nepal's graduation was deferred in the same decision.
 

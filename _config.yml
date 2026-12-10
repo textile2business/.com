@@ -7,6 +7,16 @@ url: "https://textile2business.com"
 baseurl: ""
 email: info@textile2business.com
 logo: /assets/img/logo-512.png
+# Social media pages. Paste the full link of each page between the quotes.
+# Leave a line empty ("") to hide it. Icons, the Follow box and the /social/ page update automatically.
+social:
+  linkedin: ""
+  facebook: ""
+  instagram: ""
+  youtube: ""
+  x: ""
+# Instagram feed on the website: after making a free Behold.so feed, paste its Feed ID here
+behold_feed_id: ""
 # Newsletter: after creating a free Buttondown account, put your Buttondown username here
 newsletter_buttondown_username: ""
 lang: en
@@ -29,6 +39,7 @@ exclude:
   - README.md
   - HOW-TO-ADD-POSTS.md
   - NEWSLETTER-SETUP.md
+  - SOCIAL-MEDIA-SETUP.md
 # Short introduction shown at the top of each section
 section_intros:
   Industry News: "The latest developments in the textile and garment trade, from export figures and wages to trade deals, with links to the original sources."

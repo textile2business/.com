@@ -4,6 +4,7 @@ title: "EU textile EPR: brands will pay for clothing waste"
 date: 2026-12-10 15:00:00 +0600
 category: Sustainability
 summary: "The revised Waste Framework Directive brings extended producer responsibility for textiles across the EU. Here's what it means."
+image: /assets/social/2026-12-10-eu-textile-epr-waste-framework-directive.jpg
 ---
 The European Union has agreed that companies selling clothing and textiles in the EU will become responsible for the cost of collecting, sorting and recycling them. This is called **extended producer responsibility (EPR)**.
 

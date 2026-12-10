@@ -4,6 +4,7 @@ title: "UK confirms duty-free garment access for Bangladesh after LDC graduation
 date: 2026-12-10 16:00:00 +0600
 category: UK and EU Market
 summary: "Under the UK's Developing Countries Trading Scheme, Bangladeshi knitwear and woven garments keep their current access."
+image: /assets/social/2026-12-10-uk-dcts-bangladesh-garments-after-ldc.jpg
 ---
 The UK has told Bangladesh that its garments will continue to enter the British market duty-free after the country leaves Least Developed Country (LDC) status, [The Daily Star reported in August 2026](https://www.thedailystar.net/business/news/uk-market-remain-open-bangladesh-post-ldc-era-british-high-commission-4252741), citing a letter from the British High Commission.
 

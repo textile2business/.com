@@ -4,6 +4,7 @@ title: "How to write a garment tech pack factories will love"
 date: 2026-12-10 12:45:00 +0600
 category: Sourcing Guides
 summary: "The sections every tech pack needs, so you get accurate quotes and samples first time."
+image: /assets/social/2026-12-10-how-to-write-a-tech-pack.jpg
 ---
 A **tech pack** (technical package) is the instruction manual for your garment. A clear tech pack means faster quotes, fewer sample rounds and fewer surprises in bulk production.
 

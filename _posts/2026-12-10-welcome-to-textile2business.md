@@ -4,6 +4,7 @@ title: "Welcome to Textile2Business: news and guides for the textile trade"
 date: 2026-12-10 12:00:00 +0600
 category: Industry News
 summary: "Why we started Textile2Business, what we will cover, and how you can follow along."
+image: /assets/social/2026-12-10-welcome-to-textile2business.jpg
 ---
 Welcome to **Textile2Business**, a new home for news, guides and insights about the textile and garment trade.
 

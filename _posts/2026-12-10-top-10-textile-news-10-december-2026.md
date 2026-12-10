@@ -4,6 +4,7 @@ title: "Top 10 textile and garment news: 10 December 2026"
 date: 2026-12-10 09:00:00 +0100
 category: Industry News
 summary: "Bangladesh garment exports, the new minimum wage and its fallout, US tariff plans, Lululemon's results and more of the stories that matter to the trade today."
+image: /assets/social/2026-12-10-top-10-textile-news-10-december-2026.jpg
 ---
 Here are the ten stories we think matter most to textile and garment businesses today. Each one is a short summary in our own words, with a link to the original report so you can read more.
 

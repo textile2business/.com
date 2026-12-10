@@ -4,6 +4,7 @@ title: "ZDHC explained: managing chemicals in textile and garment production"
 date: 2026-12-10 12:15:00 +0600
 category: Sustainability
 summary: "What the ZDHC Roadmap to Zero programme is, and the guidelines buyers commonly ask dyeing and washing factories to follow."
+image: /assets/social/2026-12-10-zdhc-chemical-management-guide.jpg
 ---
 Dyeing, printing and washing use many chemicals. Some can harm workers, consumers or rivers if they are not managed properly. **ZDHC (Zero Discharge of Hazardous Chemicals)** is an industry programme that gives brands and factories common rules for safer chemical use.
 

@@ -4,6 +4,7 @@ title: "BGMEA, BKMEA, EPB and BEPZA: who's who in Bangladesh's garment sector"
 date: 2026-12-10 13:00:00 +0600
 category: Bangladesh RMG
 summary: "A short guide to the trade bodies and government agencies you will hear about when working with Bangladeshi factories."
+image: /assets/social/2026-12-10-bangladesh-rmg-organisations-guide.jpg
 ---
 News about Bangladesh's garment industry is full of acronyms. Here are the main organisations and what they do.
 

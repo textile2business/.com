@@ -4,6 +4,7 @@ title: "Knitwear vs woven: the two halves of Bangladesh's garment industry"
 date: 2026-12-10 13:30:00 +0600
 category: Bangladesh RMG
 summary: "How knit and woven garments differ, what each sector makes, and why it matters when you choose a factory."
+image: /assets/social/2026-12-10-knitwear-vs-woven-bangladesh.jpg
 ---
 Bangladesh's export statistics split ready-made garments into two groups: **knitwear** and **woven**. In recent years knitwear has been the larger of the two. Understanding the difference helps you find the right factory.
 

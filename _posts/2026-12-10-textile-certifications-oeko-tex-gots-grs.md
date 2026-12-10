@@ -4,6 +4,7 @@ title: "Textile certifications made simple: OEKO-TEX, GOTS, GRS and more"
 date: 2026-12-10 09:00:00 +0600
 category: Sustainability
 summary: "A plain-language guide to the product labels and factory audits that buyers in the UK and Europe often ask for."
+image: /assets/social/2026-12-10-textile-certifications-oeko-tex-gots-grs.jpg
 ---
 Buyers increasingly ask suppliers to prove that products are safe, responsibly made, or made from organic or recycled materials. Certifications are how factories show this. They fall into two broad groups: **product and material certifications**, and **social and factory audits**.
 

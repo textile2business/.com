@@ -4,6 +4,7 @@ title: "Clothing labels for the UK and EU: what must be on them"
 date: 2026-12-10 14:30:00 +0600
 category: UK and EU Market
 summary: "Fibre content is a legal must. Care symbols and country of origin are common but work differently. A guide for suppliers."
+image: /assets/social/2026-12-10-uk-eu-clothing-labelling-rules.jpg
 ---
 Getting labels right avoids costly relabelling and rejected shipments. Here are the basics for clothing sold in the UK and the EU.
 

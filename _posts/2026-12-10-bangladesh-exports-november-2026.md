@@ -4,6 +4,7 @@ title: "Bangladesh exports reach $4 billion in November as garment shipments dip
 date: 2026-12-10 17:00:00 +0600
 category: Industry News
 summary: "Total exports rose year on year, but ready-made garments slipped 0.4% as labour unrest hit the pre-Christmas shipping season."
+image: /assets/social/2026-12-10-bangladesh-exports-november-2026.jpg
 ---
 Bangladesh's merchandise exports reached **$4.01 billion in November 2026**, up 2.95% year on year, according to Export Promotion Bureau (EPB) figures [reported by TEXtalks](https://textalks.com/bangladesh-exports-rose-2-95-to-4-billion-in-november-but-garment-shipments-declined-amid-labour-unrest/).
 

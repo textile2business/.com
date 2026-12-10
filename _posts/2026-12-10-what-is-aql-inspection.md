@@ -4,6 +4,7 @@ title: "What is AQL inspection? A simple guide for garment buyers"
 date: 2026-12-10 08:00:00 +0600
 category: Sourcing Guides
 summary: "How Acceptable Quality Limit sampling works, and why most garment orders are checked this way before shipment."
+image: /assets/social/2026-12-10-what-is-aql-inspection.jpg
 ---
 When thousands of garments are ready to ship, nobody can check every single piece. Instead, inspectors check a random sample and decide whether the whole order passes. The most common method is **AQL**, which stands for **Acceptable Quality Limit**, based on the international standard ISO 2859-1.
 

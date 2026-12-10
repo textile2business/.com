@@ -4,6 +4,7 @@ title: "A beginner's guide to sourcing garments from Bangladesh"
 date: 2026-12-10 11:00:00 +0600
 category: Sourcing Guides
 summary: "The main steps a brand goes through to produce clothing in Bangladesh, from the first brief to the shipment."
+image: /assets/social/2026-12-10-guide-to-sourcing-garments-from-bangladesh.jpg
 ---
 Bangladesh is one of the world's largest exporters of ready-made garments and is especially strong in knitwear, denim and everyday basics. For a brand placing its first order, the process can look complicated. Here are the main stages.
 

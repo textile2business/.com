@@ -4,6 +4,7 @@ title: "Understanding Bangladesh's ready-made garment sector"
 date: 2026-12-10 07:00:00 +0600
 category: Bangladesh RMG
 summary: "An introduction to the RMG industry: where it is, what it makes, and how safety has changed over the past decade."
+image: /assets/social/2026-12-10-understanding-bangladesh-rmg-sector.jpg
 ---
 The ready-made garment (RMG) industry is the backbone of Bangladesh's export economy and employs millions of people, many of them women. Bangladesh is often ranked as the world's second-largest garment exporter after China.
 

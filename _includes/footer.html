@@ -1,8 +1,8 @@
 <footer class="foot">
   <div class="wrap fgrid">
-    <div><div class="brand small"><img class="mark" src="{{ '/assets/img/logo-512.png' | relative_url }}" alt="" width="34" height="34"><span class="word"><span class="w1">Textile</span><span class="w2">2</span><span class="w3">Business</span></span></div><p>{{ site.description }}</p></div>
+    <div><div class="brand small"><img class="mark" src="{{ '/assets/img/logo-512.png' | relative_url }}" alt="" width="34" height="34"><span class="word"><span class="w1">Textile</span><span class="w2">2</span><span class="w3">Business</span></span></div><p>{{ site.description }}</p>{% include social-icons.html %}</div>
     <div><h4>Sections</h4>{% for c in site.nav_categories %}<a href="{{ '/categories/' | relative_url }}#{{ c | slugify }}">{{ c }}</a>{% endfor %}</div>
-    <div><h4>Site</h4><a href="{{ '/about/' | relative_url }}">About</a><a href="{{ '/contact/' | relative_url }}">Contact</a><a href="{{ '/feed.xml' | relative_url }}">Follow via RSS</a><a href="{{ '/privacy/' | relative_url }}">Privacy Policy</a><a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
+    <div><h4>Site</h4><a href="{{ '/about/' | relative_url }}">About</a><a href="{{ '/contact/' | relative_url }}">Contact</a><a href="{{ '/social/' | relative_url }}">Social media</a><a href="{{ '/feed.xml' | relative_url }}">Follow via RSS</a><a href="{{ '/privacy/' | relative_url }}">Privacy Policy</a><a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
   </div>
   <div class="wrap copy">© {{ site.time | date: "%Y" }} Textile2Business. Articles are for general information only.</div>
 </footer>

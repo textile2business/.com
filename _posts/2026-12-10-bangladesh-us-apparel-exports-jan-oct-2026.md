@@ -4,6 +4,7 @@ title: "Bangladesh's apparel exports to the US slip 2.29% but market share rises
 date: 2026-12-10 17:30:00 +0600
 category: Industry News
 summary: "January to October data show Bangladesh holding volume in a shrinking US market, though at lower average prices."
+image: /assets/social/2026-12-10-bangladesh-us-apparel-exports-jan-oct-2026.jpg
 ---
 Bangladesh's garment exports to the United States fell **2.29% to $6.92 billion** in January to October 2026, while its share of US apparel imports rose, [The Daily Star reported on 9 December](https://www.thedailystar.net/business/news/bangladeshs-apparel-exports-us-fall-229-jan-oct-4356841), using data from the US Office of Textiles and Apparel (OTEXA).
 
