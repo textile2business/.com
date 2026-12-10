@@ -81,3 +81,4 @@ main{min-height:50vh}
 .foot a:hover{color:#fff}
 .copy{border-top:1px solid #333842;margin-top:26px;padding-top:16px;font-size:13px}
 @media(max-width:900px){.home{grid-template-columns:1fr}.lead{grid-template-columns:1fr}.art{min-height:200px}.fgrid{grid-template-columns:1fr}}
+.intro{color:var(--muted);margin:0 0 6px;max-width:680px}

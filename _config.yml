@@ -22,3 +22,10 @@ nav_categories:
 exclude:
   - README.md
   - HOW-TO-ADD-POSTS.md
+# Short introduction shown at the top of each section
+section_intros:
+  Industry News: "The latest developments in the textile and garment trade, from export figures and wages to trade deals, with links to the original sources."
+  Sourcing Guides: "Practical, step-by-step explainers for buyers and suppliers: tech packs, costing, inspections, shipping terms and working with factories."
+  Bangladesh RMG: "News and background on Bangladesh's ready-made garment (RMG) industry, one of the world's largest clothing exporters."
+  UK and EU Market: "What brands and importers in Britain and Europe expect, from trade schemes and duties to labelling and new EU product rules."
+  Sustainability: "Certifications, chemical management, recycling and the new laws pushing fashion towards a more circular, responsible future."
