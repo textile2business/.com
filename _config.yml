@@ -9,7 +9,6 @@ email: info@textile2business.com
 lang: en
 timezone: Asia/Dhaka
 permalink: /:year/:month/:day/:title/
-paginate: false
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
