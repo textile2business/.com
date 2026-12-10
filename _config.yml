@@ -12,6 +12,8 @@ newsletter_buttondown_username: ""
 lang: en
 timezone: Asia/Dhaka
 permalink: /:year/:month/:day/:title/
+feed:
+  xsl: true
 plugins:
   - jekyll-feed
   - jekyll-seo-tag

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0"
+  xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+  xmlns:atom="http://www.w3.org/2005/Atom">
+  <xsl:output method="html" encoding="UTF-8" indent="yes"/>
+  <xsl:template match="/">
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <title>Follow Textile2Business via RSS</title>
+        <link rel="icon" href="/favicon-32.png" type="image/png"/>
+        <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+        <style>
+          *{box-sizing:border-box}
+          body{margin:0;background:#fdfcf9;color:#1b1d22;font:16.5px/1.65 Inter,"Segoe UI",Roboto,Arial,sans-serif}
+          .wrap{width:min(820px,92%);margin:0 auto}
+          header{border-bottom:3px double #1b1d22;padding:28px 0 18px;text-align:center}
+          header a{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:900 clamp(28px,5vw,44px)/1.1 Merriweather,Georgia,serif}
+          header img{width:48px;height:48px;border-radius:9px}
+          .w1{color:#1f4e8c}.w2{color:#1ea0e6}.w3{color:#0a7a4a}
+          .explain{background:#fff;border:1px solid #e4e0d6;border-top:3px solid #1d3a6b;border-radius:6px;padding:22px 24px;margin:28px 0}
+          .explain h1{font:700 24px/1.25 Merriweather,Georgia,serif;margin:0 0 8px}
+          .explain p{margin:0 0 10px}
+          code{background:#f4f0e6;padding:3px 8px;border-radius:4px;overflow-wrap:anywhere}
+          .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+          .btn{display:inline-block;padding:10px 18px;border-radius:4px;background:#1d3a6b;color:#fff;text-decoration:none;font-weight:600}
+          .btn.alt{background:#fff;color:#1d3a6b;border:1px solid #1d3a6b}
+          h2{font:700 20px Merriweather,Georgia,serif;border-bottom:2px solid #1b1d22;padding-bottom:6px;margin:34px 0 8px}
+          .item{padding:16px 0;border-bottom:1px solid #e4e0d6}
+          .item a{font:700 18px/1.35 Merriweather,Georgia,serif;color:#1b1d22;text-decoration:none}
+          .item a:hover{color:#1d3a6b}
+          .meta{color:#5d6270;font-size:14px;margin:4px 0}
+          .sum{margin:4px 0 0;color:#3a3e48}
+          footer{color:#5d6270;font-size:14px;text-align:center;padding:30px 0 40px}
+        </style>
+      </head>
+      <body>
+        <header><a href="/"><img src="/assets/img/logo-512.png" alt=""/><span><span class="w1">Textile</span><span class="w2">2</span><span class="w3">Business</span></span></a></header>
+        <main class="wrap">
+          <div class="explain">
+            <h1>Follow Textile2Business via RSS</h1>
+            <p><strong>What is this?</strong> This is our RSS feed. RSS lets you follow websites in a free news reader app, so new articles come to you automatically, without visiting the site.</p>
+            <p><strong>How to use it:</strong> copy this address and paste it into a reader app such as Feedly, Inoreader or NetNewsWire:</p>
+            <p><code>https://textile2business.com/feed.xml</code></p>
+            <p>Prefer email? Sign up for our free newsletter on the homepage instead.</p>
+            <div class="btns">
+              <a class="btn" href="https://feedly.com/i/subscription/feed/https://textile2business.com/feed.xml">Follow on Feedly</a>
+              <a class="btn alt" href="/#newsletter">Get the email newsletter</a>
+              <a class="btn alt" href="/">Back to the website</a>
+            </div>
+          </div>
+          <h2>Latest articles</h2>
+          <xsl:for-each select="/atom:feed/atom:entry">
+            <div class="item">
+              <a href="{atom:link[@rel='alternate']/@href}"><xsl:value-of select="atom:title"/></a>
+              <p class="meta"><xsl:value-of select="atom:category/@term"/> · <xsl:value-of select="substring(atom:published,1,10)"/></p>
+              <p class="sum"><xsl:value-of select="atom:summary"/></p>
+            </div>
+          </xsl:for-each>
+        </main>
+        <footer>© Textile2Business · <a href="/privacy/">Privacy Policy</a></footer>
+      </body>
+    </html>
+  </xsl:template>
+</xsl:stylesheet>
