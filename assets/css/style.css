@@ -103,5 +103,5 @@ main{min-height:50vh}
 @media(max-width:600px){.person{grid-template-columns:1fr;text-align:center;justify-items:center}.person img{width:180px;height:180px}}
 /* Wordmark in logo colours */
 .brand .word{white-space:nowrap}
-.brand .w1{color:#1f4e8c}.brand .w2{color:#1ea0e6}.brand .w3{color:#0a7a4a}
-.foot .brand .w1{color:#8fb3e6}.foot .brand .w2{color:#4cc0f5}.foot .brand .w3{color:#4fcf8e}
+.brand .w1,.brand .w3{color:inherit}.brand .w2{color:var(--red)}
+.foot .brand .w2{color:#e0533f}
