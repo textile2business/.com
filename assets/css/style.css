@@ -95,3 +95,9 @@ main{min-height:50vh}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .article .news-signup{margin-top:30px;background:var(--paper);border:1px solid var(--line);padding:20px;border-radius:4px}
 .article .news-signup h3{margin:0 0 6px}
+.person{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:center;background:#fff;border:1px solid var(--line);border-top:3px solid var(--indigo);border-radius:6px;padding:24px;margin:10px 0 30px}
+.person img{width:220px;height:220px;object-fit:cover;border-radius:50%;border:4px solid var(--paper);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.person h2{margin:0 0 2px;font-size:28px}
+.person .role{color:var(--red);font-weight:600;margin:0 0 10px}
+.person p{margin:0 0 10px}
+@media(max-width:600px){.person{grid-template-columns:1fr;text-align:center;justify-items:center}.person img{width:180px;height:180px}}
