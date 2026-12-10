@@ -8,6 +8,7 @@ layout: default
   <p class="meta">{{ page.date | date: "%-d %B %Y" }} · {{ page.author | default: "Textile2Business" }} · {{ content | number_of_words | divided_by: 200 | plus: 1 }} min read</p>
   <div class="body">{{ content }}</div>
   <p class="disclaimer">This article is general information, not legal, financial or trade advice. Always check current rules with official sources before you make business decisions.</p>
+  {% include share.html %}
   {% include newsletter.html %}
   <div class="related">
     <h3>More from {{ page.category }}</h3>

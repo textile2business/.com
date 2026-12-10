@@ -47,6 +47,12 @@ The free plan gives 1,000 credits a month. One article posted to three networks 
 
 Claude can do steps 2 to 5 for you in the built-in browser once you have signed in to Make and connected the three accounts (sign-ins must be done by you).
 
+## X (Twitter)
+
+Put your X profile link in `_config.yml` (`x: "https://x.com/..."`) and the X icon appears on the site.
+
+Automatic posting to X is **not free**: Make removed its X app in 2025, and X now charges about $0.20 for each post that contains a link (about $6 a month for one post a day), and it needs a technical developer setup. The free way: open any article and press the **X** button under it ("Share this article"). It opens X with the title and link filled in, so you only press Post.
+
 ## Step 4: Instagram feed on the website (optional, free)
 
 Facebook posts show on `/social/` automatically. For Instagram:
