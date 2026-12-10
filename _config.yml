@@ -1,0 +1,25 @@
+title: Textile2Business
+tagline: Textile and garment trade news, guides and insights
+description: >-
+  Textile2Business shares daily news, practical guides and information about the
+  textile and garment trade, from Bangladesh to the UK, Europe and the world.
+url: "https://textile2business.com"
+baseurl: ""
+email: info@textile2business.com
+lang: en
+timezone: Asia/Dhaka
+permalink: /:year/:month/:day/:title/
+paginate: false
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+# Categories shown in the menu and on the Categories page
+nav_categories:
+  - Industry News
+  - Sourcing Guides
+  - Bangladesh RMG
+  - UK and EU Market
+  - Sustainability
+exclude:
+  - README.md
+  - HOW-TO-ADD-POSTS.md

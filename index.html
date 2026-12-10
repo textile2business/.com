@@ -1,373 +1,51 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Textile2 International Business | Bangladesh Apparel Buying House</title>
-<meta name="claude:search" content="A business website for a Bangladesh apparel buying house that sources garments for UK, European, US and Canadian fashion brands. Covers services, sourcing process, product categories, compliance, quality control, markets and a contact form. Navy and gold design with fabric-pattern cards.">
-<meta name="description" content="Textile2 International Business is a Bangladesh-based apparel buying house and sourcing partner for fashion brands in the UK, Europe, USA and Canada: product development, factory selection, compliance, quality control and shipping.">
-<style>
-  :root {
-    --navy: #14213d;
-    --navy-2: #1f3160;
-    --gold: #c9a227;
-    --cream: #faf7f0;
-    --green: #0b6e4f;
-    --text: #2b2b2b;
-    --muted: #5f6470;
-    --white: #ffffff;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-  body { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text); line-height: 1.6; background: var(--white); overflow-x: clip; }
-  a { color: inherit; text-decoration: none; }
-  .container { width: min(1160px, 92%); margin: 0 auto; }
-
-  header { position: sticky; top: 0; z-index: 10; background: var(--navy); color: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,.15); }
-  .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 12px; flex-wrap: wrap; }
-  .logo { font-weight: 700; font-size: 1.2rem; letter-spacing: .3px; line-height: 1.2; }
-  .logo span { color: var(--gold); }
-  .logo small { display: block; font-weight: 400; font-size: .75rem; opacity: .75; }
-  nav ul { list-style: none; display: flex; gap: 20px; flex-wrap: wrap; }
-  nav a { font-size: .95rem; opacity: .9; }
-  nav a:hover { color: var(--gold); opacity: 1; }
-
-  .hero {
-    color: var(--white);
-    background:
-      repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 2px, transparent 2px 14px),
-      repeating-linear-gradient(-45deg, rgba(255,255,255,.03) 0 2px, transparent 2px 14px),
-      linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
-    padding: 96px 0 104px;
-  }
-  .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
-  .tag { display: inline-block; background: rgba(201,162,39,.15); color: var(--gold); border: 1px solid rgba(201,162,39,.5); padding: 5px 14px; border-radius: 20px; font-size: .85rem; margin-bottom: 18px; }
-  .hero h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.15; text-wrap: balance; }
-  .hero p { margin-top: 18px; font-size: 1.12rem; max-width: 600px; opacity: .9; }
-  .btns { margin-top: 32px; display: flex; gap: 14px; flex-wrap: wrap; }
-  .btn { display: inline-block; padding: 13px 26px; border-radius: 6px; font-weight: 600; transition: transform .15s; }
-  .btn:hover { transform: translateY(-2px); }
-  .btn-gold { background: var(--gold); color: var(--navy); }
-  .btn-outline { border: 2px solid var(--white); color: var(--white); }
-
-  /* Route graphic */
-  .route { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 26px; }
-  .route h3 { font-size: .95rem; color: var(--gold); margin-bottom: 16px; font-weight: 600; }
-  .from { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: rgba(11,110,79,.35); border-radius: 8px; }
-  .dot { width: 14px; height: 14px; border-radius: 50%; background: #e63946; box-shadow: 0 0 0 4px var(--green); flex: none; }
-  .line { height: 26px; border-left: 2px dashed var(--gold); margin-left: 20px; }
-  .to { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
-  .to div { background: rgba(255,255,255,.08); border-radius: 8px; padding: 10px 12px; font-size: .92rem; }
-  .to div b { display: block; color: var(--gold); font-size: .78rem; font-weight: 600; }
-
-  section { padding: 80px 0; }
-  .section-title { text-align: center; margin-bottom: 44px; }
-  .section-title h2 { font-size: clamp(1.6rem, 3vw, 2rem); color: var(--navy); text-wrap: balance; }
-  .section-title p { color: var(--muted); margin: 8px auto 0; max-width: 640px; }
-  .section-title h2::after { content: ""; display: block; width: 60px; height: 3px; background: var(--gold); margin: 12px auto 0; }
-
-  .markets { background: var(--cream); padding: 30px 0; }
-  .markets .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 34px; color: var(--navy); font-weight: 600; }
-  .markets .row span { color: var(--muted); font-weight: 400; }
-
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-  .about h3 { font-size: 1.6rem; color: var(--navy); margin-bottom: 14px; line-height: 1.25; }
-  .about p { margin-bottom: 14px; color: #444; }
-  .compare { display: grid; gap: 14px; }
-  .compare div { border-radius: 10px; padding: 20px 22px; }
-  .compare .old { background: #f1f1f1; color: #666; }
-  .compare .new { background: var(--navy); color: var(--white); }
-  .compare b { display: block; margin-bottom: 6px; }
-  .compare .new b { color: var(--gold); }
-
-  .services { background: var(--cream); }
-  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
-  .svc { background: var(--white); border-radius: 10px; padding: 26px; box-shadow: 0 4px 16px rgba(0,0,0,.05); border-top: 3px solid var(--gold); }
-  .svc h4 { color: var(--navy); font-size: 1.12rem; margin-bottom: 8px; }
-  .svc p { color: var(--muted); font-size: .96rem; }
-
-  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; counter-reset: s; }
-  .step { position: relative; padding: 24px 20px 20px; border: 1px solid #e6e2d8; border-radius: 10px; }
-  .step::before { counter-increment: s; content: counter(s); position: absolute; top: -16px; left: 20px; width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: var(--gold); display: grid; place-items: center; font-weight: 700; }
-  .step h4 { color: var(--navy); margin: 6px 0 6px; }
-  .step p { color: var(--muted); font-size: .94rem; }
-
-  .products { background: var(--cream); }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
-  .card { background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,.06); transition: transform .2s; }
-  .card:hover { transform: translateY(-4px); }
-  .card .swatch { height: 120px; }
-  .card .body { padding: 18px 20px 20px; }
-  .card h4 { color: var(--navy); font-size: 1.1rem; margin-bottom: 6px; }
-  .card p { color: var(--muted); font-size: .94rem; }
-  .sw1 { background: repeating-linear-gradient(45deg, #d9c9a3 0 8px, #efe4c8 8px 16px); }
-  .sw2 { background: repeating-linear-gradient(90deg, #2f4a7a 0 3px, #3e5d93 3px 6px); }
-  .sw3 { background: radial-gradient(circle at 10px 10px, #c9a227 3px, transparent 4px) 0 0/20px 20px, #f3ead2; }
-  .sw4 { background: repeating-linear-gradient(0deg, #8a3b3b 0 10px, #a14c4c 10px 20px); }
-  .sw5 { background: linear-gradient(135deg, #e7e3dc 25%, #d4cfc6 25% 50%, #e7e3dc 50% 75%, #d4cfc6 75%) 0 0/24px 24px; }
-  .sw6 { background: repeating-linear-gradient(-45deg, #355c4a 0 6px, #46745e 6px 12px); }
-  .sw7 { background: repeating-linear-gradient(90deg, #6b5b95 0 10px, #7d6dab 10px 20px); }
-  .sw8 { background: radial-gradient(circle at 50% 50%, #f4a261 4px, transparent 5px) 0 0/18px 18px, #fbe8d3; }
-
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-  .panel { background: var(--cream); border-radius: 12px; padding: 30px; }
-  .panel h3 { color: var(--navy); margin-bottom: 12px; font-size: 1.35rem; }
-  .panel p { color: #444; margin-bottom: 12px; }
-  .checks { list-style: none; margin-top: 8px; }
-  .checks li { padding-left: 28px; position: relative; margin-bottom: 8px; }
-  .checks li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
-  .note { font-size: .85rem; color: var(--muted); margin-top: 10px; }
-
-  .why { background: var(--navy); color: var(--white); }
-  .why .section-title h2 { color: var(--white); }
-  .why .section-title p { color: rgba(255,255,255,.75); }
-  .why .svc { background: rgba(255,255,255,.06); box-shadow: none; }
-  .why .svc h4 { color: var(--gold); }
-  .why .svc p { color: rgba(255,255,255,.8); }
-
-  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; }
-  .info-item { margin-bottom: 20px; }
-  .info-item b { display: block; color: var(--navy); font-size: .85rem; letter-spacing: .5px; }
-  form { background: var(--cream); padding: 28px; border-radius: 10px; display: grid; gap: 14px; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  input, textarea, select { width: 100%; padding: 12px 14px; border: 1px solid #ddd; border-radius: 6px; font: inherit; font-size: 16px; background: #fff; }
-  textarea { min-height: 120px; resize: vertical; }
-  form button { border: 0; cursor: pointer; font: inherit; }
-
-  footer { background: #0d1628; color: rgba(255,255,255,.7); padding: 34px 0; font-size: .9rem; }
-  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
-
-  .wa { position: fixed; right: 20px; bottom: 20px; background: #25d366; color: #fff; padding: 12px 18px; border-radius: 30px; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,.2); z-index: 20; }
-
-  @media (max-width: 860px) {
-    .hero-grid, .about-grid, .split, .contact-grid { grid-template-columns: 1fr; }
-    .hero { padding: 64px 0 72px; }
-    nav ul { gap: 12px; }
-    .two { grid-template-columns: 1fr; }
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card, .btn { transition: none; } }
-</style>
-</head>
-<body>
-
-<header>
-  <div class="container nav">
-    <a href="#home" class="logo">Textile<span>2</span> International Business<small>Apparel Buying House · Bangladesh</small></a>
-    <nav>
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#process">How We Work</a></li>
-        <li><a href="#products">Products</a></li>
-        <li><a href="#compliance">Compliance</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
-<section class="hero" id="home">
-  <div class="container hero-grid">
-    <div>
-      <span class="tag">Bangladesh-based apparel buying house</span>
-      <h1>Your sourcing and supply-chain partner in Bangladesh</h1>
-      <p>We help fashion brands and retailers in the UK, Europe, USA and Canada develop, produce and ship garments from trusted Bangladeshi manufacturers, with full control of cost, quality, compliance and delivery.</p>
-      <div class="btns">
-        <a href="#contact" class="btn btn-gold">Start a Sourcing Request</a>
-        <a href="#process" class="btn btn-outline">See How We Work</a>
-      </div>
-    </div>
-    <div class="route" aria-label="Sourcing route from Bangladesh to international markets">
-      <h3>From factory floor to your warehouse</h3>
-      <div class="from"><span class="dot"></span><div><b>Bangladesh</b><br><small>Dhaka · Gazipur · Narayanganj · Chattogram</small></div></div>
-      <div class="line"></div>
-      <div class="to">
-        <div><b>Primary market</b>United Kingdom</div>
-        <div><b>Expanding</b>European Union</div>
-        <div><b>Expanding</b>United States</div>
-        <div><b>Expanding</b>Canada</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="markets">
-  <div class="container row">
-    <div>Knitwear</div><div>Woven</div><div>Denim</div><div>Sweaters</div><div>Outerwear</div><div>Activewear</div><div>Kidswear</div>
-  </div>
-</div>
-
-<section class="about" id="about">
-  <div class="container about-grid">
-    <div>
-      <h3>More than a middleman. A partner that manages your whole supply chain.</h3>
-      <p>Textile2 International Business connects international fashion brands with carefully selected garment manufacturers in Bangladesh. We act as your team on the ground, so you get one reliable point of contact from first sketch to final shipment.</p>
-      <p>We manage product development, costing, factory selection, compliance, quality control and logistics. When an order needs more than one factory or material source, we coordinate them all and deliver as one.</p>
-    </div>
-    <div class="compare">
-      <div class="old"><b>A typical trading agent</b>Passes your order to one factory, adds a margin and hopes it arrives on time.</div>
-      <div class="new"><b>Our approach</b>Builds the right supplier network for each product, checks every stage of production, and takes responsibility for quality and delivery until goods reach you.</div>
-    </div>
-  </div>
-</section>
-
-<section class="services" id="services">
-  <div class="container">
-    <div class="section-title">
-      <h2>What We Do For You</h2>
-      <p>End-to-end sourcing services for apparel brands, retailers and private labels</p>
-    </div>
-    <div class="grid3">
-      <div class="svc"><h4>Product Development and Sampling</h4><p>We turn your tech packs, sketches or reference garments into proto, fit, size-set and salesman samples, with fabric and trim options to choose from.</p></div>
-      <div class="svc"><h4>Costing and Price Negotiation</h4><p>Transparent cost breakdowns for fabric, trims, CM and freight, and fair negotiation with factories to meet your target price.</p></div>
-      <div class="svc"><h4>Factory Selection and Audits</h4><p>We match each product to a suitable, vetted manufacturer based on capacity, specialism, certifications and track record.</p></div>
-      <div class="svc"><h4>Compliance and Ethical Sourcing</h4><p>Social, safety and environmental compliance checked before production, so your brand meets UK and EU buyer standards.</p></div>
-      <div class="svc"><h4>Quality Control</h4><p>Our QC team inspects at every stage: fabric, inline, pre-final and final inspection using AQL standards, with photo reports sent to you.</p></div>
-      <div class="svc"><h4>Production Follow-up and Logistics</h4><p>Time-and-action tracking, weekly updates, and shipment by sea or air on FOB, CIF or DDP terms, including consolidation of multiple factories.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="process">
-  <div class="container">
-    <div class="section-title">
-      <h2>How We Work</h2>
-      <p>A clear, step-by-step process from your first enquiry to delivery</p>
-    </div>
-    <div class="steps">
-      <div class="step"><h4>Your brief</h4><p>Share your designs, tech packs, quantities, target price and delivery date.</p></div>
-      <div class="step"><h4>Costing and sourcing</h4><p>We select suitable factories and send you a detailed quotation.</p></div>
-      <div class="step"><h4>Sampling</h4><p>Samples are developed and refined until you approve fit, fabric and finish.</p></div>
-      <div class="step"><h4>Bulk production</h4><p>We book materials, track every milestone and inspect quality inline.</p></div>
-      <div class="step"><h4>Final inspection</h4><p>AQL inspection and report before goods leave the factory.</p></div>
-      <div class="step"><h4>Shipping</h4><p>Export documents, booking and consolidated shipment to your door or port.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="products" id="products">
-  <div class="container">
-    <div class="section-title">
-      <h2>Product Categories</h2>
-      <p>Men's, women's and children's apparel for fashion, value and private-label ranges</p>
-    </div>
-    <div class="cards">
-      <div class="card"><div class="swatch sw1"></div><div class="body"><h4>Knitwear</h4><p>T-shirts, polo shirts, sweatshirts, hoodies, joggers and nightwear.</p></div></div>
-      <div class="card"><div class="swatch sw5"></div><div class="body"><h4>Woven Tops</h4><p>Casual and formal shirts, blouses and dresses.</p></div></div>
-      <div class="card"><div class="swatch sw2"></div><div class="body"><h4>Denim</h4><p>Jeans, jackets, shorts and skirts in rigid and stretch denim with a range of washes.</p></div></div>
-      <div class="card"><div class="swatch sw6"></div><div class="body"><h4>Bottoms</h4><p>Chinos, cargo trousers, shorts and workwear.</p></div></div>
-      <div class="card"><div class="swatch sw4"></div><div class="body"><h4>Sweaters</h4><p>Cardigans, pullovers and knitted accessories.</p></div></div>
-      <div class="card"><div class="swatch sw7"></div><div class="body"><h4>Outerwear</h4><p>Padded jackets, parkas, windbreakers and gilets.</p></div></div>
-      <div class="card"><div class="swatch sw3"></div><div class="body"><h4>Activewear</h4><p>Leggings, sports tops and performance fabrics.</p></div></div>
-      <div class="card"><div class="swatch sw8"></div><div class="body"><h4>Kidswear and Babywear</h4><p>Sets, rompers and everyday basics made to children's safety requirements.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="compliance">
-  <div class="container split">
-    <div class="panel">
-      <h3>Compliance you can rely on</h3>
-      <p>Your customers expect garments made safely and ethically. We work only with factories that can show the social, safety and environmental standards international brands ask for, and we check before production starts.</p>
-      <ul class="checks">
-        <li>Social audits such as amfori BSCI, Sedex SMETA and WRAP</li>
-        <li>Building and fire safety checks</li>
-        <li>Material certifications such as OEKO-TEX, GOTS, OCS and GRS when required</li>
-        <li>Chemical and restricted-substance compliance for UK and EU markets</li>
-      </ul>
-      <p class="note">Certifications vary by factory. We share each factory's current certificates with you before you place an order.</p>
-    </div>
-    <div class="panel">
-      <h3>Quality built in at every stage</h3>
-      <p>Quality problems are cheapest to fix early, so our team is on the factory floor throughout your order, not only at the end.</p>
-      <ul class="checks">
-        <li>Fabric and trims inspection before cutting</li>
-        <li>Pre-production meeting with the factory</li>
-        <li>Inline inspection during sewing</li>
-        <li>Final random inspection using AQL standards</li>
-        <li>Measurement, packing and labelling checks</li>
-        <li>Photo and video reports shared with you</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="why" id="why">
-  <div class="container">
-    <div class="section-title">
-      <h2>Why Source From Bangladesh With Us</h2>
-      <p>Combining the strengths of Bangladesh's garment industry with careful local management</p>
-    </div>
-    <div class="grid3">
-      <div class="svc"><h4>One of the world's largest garment exporters</h4><p>Bangladesh has deep manufacturing capacity, especially in knitwear, denim and basics, with competitive prices for volume orders.</p></div>
-      <div class="svc"><h4>Local presence, international standards</h4><p>We are on the ground in Bangladesh and understand what UK and European buyers expect in quality, communication and documentation.</p></div>
-      <div class="svc"><h4>Transparent and accountable</h4><p>Clear costings, honest timelines and regular updates. If something goes wrong, we tell you early and fix it.</p></div>
-      <div class="svc"><h4>Flexible order sizes</h4><p>From growing brands testing new styles to established retailers placing repeat bulk orders.</p></div>
-      <div class="svc"><h4>One contact, many factories</h4><p>We coordinate several specialist manufacturers so you can source a full range through one partner.</p></div>
-      <div class="svc"><h4>Your time zone in mind</h4><p>Fast replies by email, video call and WhatsApp during UK and European business hours.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="container">
-    <div class="section-title">
-      <h2>Start Your Sourcing Request</h2>
-      <p>Tell us about your product and we will reply within one business day</p>
-    </div>
-    <div class="contact-grid">
+---
+layout: default
+title: Home
+---
+{% assign lead = site.posts.first %}
+<section class="wrap home">
+  <div class="main-col">
+    {% if lead %}
+    <a class="lead" href="{{ lead.url | relative_url }}">
+      <div class="art art-{{ lead.category | slugify }}"><span>{{ lead.category }}</span></div>
       <div>
-        <div class="info-item"><b>Email</b>info@textile2business.com</div>
-        <div class="info-item"><b>Phone / WhatsApp</b>+880 0000 000000</div>
-        <div class="info-item"><b>Bangladesh Office</b>Office address, Dhaka, Bangladesh</div>
-        <div class="info-item"><b>UK Contact</b>To be announced</div>
-        <div class="info-item"><b>Working Hours</b>Saturday to Thursday, 9:00 AM to 7:00 PM (Bangladesh time)</div>
+        <span class="kicker">{{ lead.category }}</span>
+        <h2>{{ lead.title }}</h2>
+        <p>{{ lead.summary | default: lead.excerpt | strip_html | truncate: 220 }}</p>
+        <p class="meta">{{ lead.date | date: "%-d %B %Y" }}</p>
       </div>
-      <form id="enquiry">
-        <div class="two">
-          <input type="text" name="name" placeholder="Your name" required>
-          <input type="text" name="company" placeholder="Brand or company" required>
-        </div>
-        <div class="two">
-          <input type="email" name="email" placeholder="Email" required>
-          <select name="country" aria-label="Your market">
-            <option>United Kingdom</option><option>European Union</option><option>United States</option><option>Canada</option><option>Other</option>
-          </select>
-        </div>
-        <div class="two">
-          <input type="text" name="product" placeholder="Product (e.g. hoodies)">
-          <input type="text" name="quantity" placeholder="Quantity per style">
-        </div>
-        <textarea name="message" placeholder="Tell us about fabric, target price and delivery date" required></textarea>
-        <button type="submit" class="btn btn-gold">Send Enquiry</button>
-        <p class="note" id="formnote">Sending opens your email app with your enquiry filled in. You can also email us directly at info@textile2business.com.</p>
-      </form>
+    </a>
+    {% endif %}
+    <h3 class="rule">Latest articles</h3>
+    <div class="cards">
+      {% for p in site.posts offset:1 %}
+      <a class="card" href="{{ p.url | relative_url }}">
+        <div class="art sm art-{{ p.category | slugify }}"></div>
+        <span class="kicker">{{ p.category }}</span>
+        <h4>{{ p.title }}</h4>
+        <p>{{ p.summary | default: p.excerpt | strip_html | truncate: 140 }}</p>
+        <p class="meta">{{ p.date | date: "%-d %b %Y" }}</p>
+      </a>
+      {% endfor %}
     </div>
   </div>
+  <aside class="side">
+    <div class="box dark">
+      <h3>About Textile2Business</h3>
+      <p>News, guides and insights on the textile and garment trade, with a focus on Bangladesh and buyers in the UK, Europe, North America and beyond.</p>
+      <a href="{{ '/about/' | relative_url }}">Read more →</a>
+    </div>
+    <div class="box">
+      <h3>Sections</h3>
+      <ul class="catlist">
+        {% for c in site.nav_categories %}{% assign n = site.posts | where: "category", c | size %}
+        <li><a href="{{ '/categories/' | relative_url }}#{{ c | slugify }}">{{ c }}</a><span>{{ n }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Share news with us</h3>
+      <p>Have industry news, an event or a story idea? Email <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+    </div>
+  </aside>
 </section>
-
-<footer>
-  <div class="container foot">
-    <div>© <span id="y">2026</span> Textile2 International Business. Apparel sourcing from Bangladesh.</div>
-    <div>info@textile2business.com</div>
-  </div>
-</footer>
-
-<a class="wa" href="https://wa.me/8800000000000" target="_blank" rel="noopener">WhatsApp Us</a>
-
-<script>
-{
-  document.getElementById('y').textContent = new Date().getFullYear();
-  const f = document.getElementById('enquiry');
-  f.addEventListener('submit', e => {
-    e.preventDefault();
-    const d = new FormData(f);
-    const subject = 'Sourcing enquiry from ' + d.get('company');
-    const body = ['Name: ' + d.get('name'), 'Company: ' + d.get('company'), 'Email: ' + d.get('email'), 'Market: ' + d.get('country'), 'Product: ' + d.get('product'), 'Quantity: ' + d.get('quantity'), '', d.get('message')].join('\n');
-    window.location.href = 'mailto:info@textile2business.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    document.getElementById('formnote').textContent = 'Your email app should open now. If it does not, please email info@textile2business.com directly.';
-  });
-}
-</script>
-</body>
-</html>

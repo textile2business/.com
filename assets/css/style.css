@@ -1,0 +1,83 @@
+/* VOICE: calm trade newspaper. IDEA: a printed industry daily. PICTURE: woven-fabric swatches per section.
+   COLOUR: ink on warm white, indigo-dyed blue lead, madder red accent. TYPE: Merriweather headlines, Inter text.
+   LAYOUT: masthead, lead story, card grid with sidebar. */
+:root{--bg:#fdfcf9;--ink:#1b1d22;--muted:#5d6270;--line:#e4e0d6;--indigo:#1d3a6b;--red:#b23a2e;--paper:#f4f0e6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{width:min(1180px,92%);margin:0 auto}
+h1,h2,h3,h4,.brand{font-family:Merriweather,Georgia,serif;line-height:1.2;text-wrap:balance}
+.topbar{background:var(--indigo);color:#dfe6f3;font-size:13px}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:7px 0}
+.masthead{border-bottom:3px double var(--ink);background:var(--bg)}
+.masthead>.wrap{text-align:center;padding:30px 0 16px}
+.brand{font-weight:900;font-size:clamp(34px,6vw,58px);text-decoration:none;letter-spacing:-.5px;color:var(--ink)}
+.brand span{color:var(--red)}
+.tagline{margin:6px 0 0;color:var(--muted)}
+.menu{border-top:1px solid var(--line)}
+.menu .wrap{display:flex;gap:6px 22px;justify-content:center;flex-wrap:wrap;padding:10px 0}
+.menu a{text-decoration:none;font-weight:500;font-size:15px;padding:4px 0}
+.menu a:hover{color:var(--red)}
+@media(max-width:700px){.menu .wrap{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto}.menu a{flex:none}}
+main{min-height:50vh}
+.kicker{display:inline-block;color:var(--red);font-weight:600;font-size:13px;text-decoration:none;margin-bottom:6px}
+.meta{color:var(--muted);font-size:13.5px;margin:6px 0 0}
+.home{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;padding:34px 0 60px}
+.lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;text-decoration:none;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.lead h2{font-size:clamp(26px,3.2vw,36px);margin:0 0 10px}
+.lead p{color:#3a3e48;margin:0}
+.lead:hover h2,.card:hover h4{color:var(--indigo)}
+.art{border-radius:4px;min-height:260px;display:flex;align-items:flex-end;padding:14px;position:relative;overflow:hidden}
+.art span{background:rgba(255,255,255,.92);padding:4px 10px;font-size:13px;font-weight:600;border-radius:3px}
+.art.sm{min-height:140px;margin-bottom:12px}
+.art-industry-news{background:repeating-linear-gradient(90deg,#1d3a6b 0 6px,#2c4f8a 6px 12px),#1d3a6b;background-blend-mode:multiply}
+.art-sourcing-guides{background:repeating-linear-gradient(45deg,#d9c9a3 0 9px,#efe4c8 9px 18px)}
+.art-bangladesh-rmg{background:radial-gradient(circle at 50% 50%,#c8102e 22%,transparent 23%) 0 0/100% 100%,repeating-linear-gradient(0deg,#006a4e 0 8px,#0b7a5c 8px 16px)}
+.art-uk-and-eu-market{background:repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0 2px,transparent 2px 22px),repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 2px,transparent 2px 22px),#7a2e3a}
+.art-sustainability{background:radial-gradient(circle at 10px 10px,#e9e2c9 3px,transparent 4px) 0 0/20px 20px,#3d6b4f}
+.rule{font-size:20px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin:30px 0 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:28px 24px}
+.card{text-decoration:none;display:block}
+.card h4{font-size:18px;margin:0 0 6px}
+.card p{margin:0;color:#4a4f5a;font-size:15px}
+.side .box{border:1px solid var(--line);background:#fff;padding:20px;margin-bottom:22px;border-radius:4px}
+.side h3{font-size:17px;margin:0 0 10px}
+.side p{margin:0 0 8px;font-size:15px;color:#3a3e48}
+.box.dark{background:var(--indigo);color:#fff;border:0}
+.box.dark p{color:#dfe6f3}
+.box.dark a{color:#fff;font-weight:600}
+.catlist{list-style:none;margin:0;padding:0}
+.catlist li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.catlist li:last-child{border:0}
+.catlist a{text-decoration:none}
+.catlist a:hover{color:var(--red)}
+.catlist span{color:var(--muted);font-size:13px;background:var(--paper);padding:0 8px;border-radius:10px}
+.article{max-width:760px;padding:40px 0 60px}
+.article h1{font-size:clamp(30px,4.4vw,44px);margin:0 0 12px}
+.standfirst{font-size:19px;color:#3a3e48;margin:0 0 8px}
+.article .meta{border-bottom:1px solid var(--line);padding-bottom:14px}
+.body{font-size:17px}
+.body h2{font-size:24px;margin:34px 0 8px}
+.body a{color:var(--indigo)}
+.body table{width:100%;border-collapse:collapse;font-size:15px;display:block;overflow-x:auto}
+.body th,.body td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left}
+.body th{background:var(--paper)}
+.disclaimer{font-size:14px;color:var(--muted);background:var(--paper);padding:12px 16px;border-radius:4px;margin-top:30px}
+.related{margin-top:34px;border-top:2px solid var(--ink);padding-top:14px}
+.related h3{font-size:18px;margin:0 0 8px}
+.related ul{padding-left:18px}
+.more{font-weight:600;color:var(--indigo);text-decoration:none}
+.catsec{padding:10px 0 18px;border-bottom:1px solid var(--line)}
+.postlist{list-style:none;padding:0}
+.postlist li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;flex-wrap:wrap}
+.postlist span{color:var(--muted);font-size:14px;white-space:nowrap}
+.empty{color:var(--muted)}
+.foot{background:var(--ink);color:#c9ccd3;padding:40px 0 20px;font-size:15px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+.foot .brand.small{font-size:26px;color:#fff;margin-bottom:8px}
+.foot h4{color:#fff;margin:0 0 10px;font-size:16px}
+.foot a{display:block;text-decoration:none;margin-bottom:6px}
+.foot a:hover{color:#fff}
+.copy{border-top:1px solid #333842;margin-top:26px;padding-top:16px;font-size:13px}
+@media(max-width:900px){.home{grid-template-columns:1fr}.lead{grid-template-columns:1fr}.art{min-height:200px}.fgrid{grid-template-columns:1fr}}

@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<article class="wrap article">
+  <a class="kicker" href="{{ '/categories/' | relative_url }}#{{ page.category | slugify }}">{{ page.category }}</a>
+  <h1>{{ page.title }}</h1>
+  {% if page.summary %}<p class="standfirst">{{ page.summary }}</p>{% endif %}
+  <p class="meta">{{ page.date | date: "%-d %B %Y" }} · {{ page.author | default: "Textile2Business" }} · {{ content | number_of_words | divided_by: 200 | plus: 1 }} min read</p>
+  <div class="body">{{ content }}</div>
+  <p class="disclaimer">This article is general information, not legal, financial or trade advice. Always check current rules with official sources before you make business decisions.</p>
+  <div class="related">
+    <h3>More from {{ page.category }}</h3>
+    <ul>{% assign rel = site.posts | where: "category", page.category %}{% for p in rel limit:5 %}{% if p.url != page.url %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endif %}{% endfor %}</ul>
+    <a class="more" href="{{ '/' | relative_url }}">← All articles</a>
+  </div>
+</article>

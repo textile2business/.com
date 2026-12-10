@@ -1,0 +1,14 @@
+---
+layout: page
+title: Sections
+permalink: /categories/
+---
+{% for c in site.nav_categories %}
+<section class="catsec" id="{{ c | slugify }}">
+  <h2>{{ c }}</h2>
+  {% assign list = site.posts | where: "category", c %}
+  {% if list.size > 0 %}
+  <ul class="postlist">{% for p in list %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a><span>{{ p.date | date: "%-d %b %Y" }}</span></li>{% endfor %}</ul>
+  {% else %}<p class="empty">New articles coming soon.</p>{% endif %}
+</section>
+{% endfor %}

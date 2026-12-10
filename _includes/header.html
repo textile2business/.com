@@ -1,0 +1,13 @@
+<div class="topbar"><div class="wrap"><span id="today"></span><span>Textile and garment trade, Bangladesh to the world</span></div></div>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}">Textile<span>2</span>Business</a>
+    <p class="tagline">{{ site.tagline }}</p>
+  </div>
+  <nav class="menu"><div class="wrap scroll">
+    <a href="{{ '/' | relative_url }}">Home</a>
+    {% for c in site.nav_categories %}<a href="{{ '/categories/' | relative_url }}#{{ c | slugify }}">{{ c }}</a>{% endfor %}
+    <a href="{{ '/about/' | relative_url }}">About</a>
+    <a href="{{ '/contact/' | relative_url }}">Contact</a>
+  </div></nav>
+</header>

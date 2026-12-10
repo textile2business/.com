@@ -1,0 +1,9 @@
+<footer class="foot">
+  <div class="wrap fgrid">
+    <div><div class="brand small">Textile<span>2</span>Business</div><p>{{ site.description }}</p></div>
+    <div><h4>Sections</h4>{% for c in site.nav_categories %}<a href="{{ '/categories/' | relative_url }}#{{ c | slugify }}">{{ c }}</a>{% endfor %}</div>
+    <div><h4>Site</h4><a href="{{ '/about/' | relative_url }}">About</a><a href="{{ '/contact/' | relative_url }}">Contact</a><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a><a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
+  </div>
+  <div class="wrap copy">© {{ site.time | date: "%Y" }} Textile2Business. Articles are for general information only.</div>
+</footer>
+<script>{const d=document.getElementById('today');if(d)d.textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}</script>
