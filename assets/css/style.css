@@ -82,3 +82,16 @@ main{min-height:50vh}
 .copy{border-top:1px solid #333842;margin-top:26px;padding-top:16px;font-size:13px}
 @media(max-width:900px){.home{grid-template-columns:1fr}.lead{grid-template-columns:1fr}.art{min-height:200px}.fgrid{grid-template-columns:1fr}}
 .intro{color:var(--muted);margin:0 0 6px;max-width:680px}
+.brand{display:inline-flex;align-items:center;gap:14px}
+.brand .mark{width:clamp(40px,6vw,56px);height:auto;border-radius:10px}
+.foot .brand.small{display:flex;gap:10px}
+.foot .brand .mark{width:34px;border-radius:7px}
+.news-signup{border-top:3px solid var(--red)!important}
+.nl-form{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.nl-form input{flex:1 1 180px;padding:11px 12px;border:1px solid var(--line);border-radius:4px;font:inherit;font-size:16px}
+.nl-form button{padding:11px 18px;border:0;border-radius:4px;background:var(--indigo);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.nl-form button:hover{background:var(--red)}
+.fine{font-size:13px!important;color:var(--muted)!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.article .news-signup{margin-top:30px;background:var(--paper);border:1px solid var(--line);padding:20px;border-radius:4px}
+.article .news-signup h3{margin:0 0 6px}

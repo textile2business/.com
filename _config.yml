@@ -6,12 +6,16 @@ description: >-
 url: "https://textile2business.com"
 baseurl: ""
 email: info@textile2business.com
+logo: /assets/img/logo-512.png
+# Newsletter: after creating a free Buttondown account, put your Buttondown username here
+newsletter_buttondown_username: ""
 lang: en
 timezone: Asia/Dhaka
 permalink: /:year/:month/:day/:title/
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-sitemap
 # Categories shown in the menu and on the Categories page
 nav_categories:
   - Industry News
@@ -22,6 +26,7 @@ nav_categories:
 exclude:
   - README.md
   - HOW-TO-ADD-POSTS.md
+  - NEWSLETTER-SETUP.md
 # Short introduction shown at the top of each section
 section_intros:
   Industry News: "The latest developments in the textile and garment trade, from export figures and wages to trade deals, with links to the original sources."
