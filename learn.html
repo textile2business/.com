@@ -1,0 +1,39 @@
+---
+layout: default
+title: Learn Textile
+permalink: /learn/
+description: Free textile and garment courses from Textile2Business. Watch each lesson on YouTube and read the full lesson script.
+---
+{% assign courses = site.courses | sort: "order" %}
+<section class="wrap learn">
+  <div class="learn-hero">
+    <span class="kicker">Learn Textile</span>
+    <h1>Free textile and garment courses</h1>
+    <p class="intro">Learn the textile and garment trade step by step. Every lesson has a video on YouTube and the full written script, so you can watch, read, or both.</p>
+  </div>
+
+  {% if courses.size > 0 %}
+  <h3 class="rule">Courses</h3>
+  <div class="course-grid">
+    {% for c in courses %}
+    {% assign ls = site.lessons | where: "course", c.slug %}
+    <a class="course-card" href="{{ c.url | relative_url }}">
+      <div class="course-band"><span>{{ ls.size }} lesson{% if ls.size != 1 %}s{% endif %}</span></div>
+      <div class="course-txt">
+        {% if c.level %}<span class="kicker">{{ c.level }}</span>{% endif %}
+        <h4>{{ c.title }}</h4>
+        <p>{{ c.description }}</p>
+        <span class="more">Start the course →</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="learn-empty">
+    <h2>The first course is coming soon</h2>
+    <p>We are preparing video courses on textiles and garments. Each lesson will have a YouTube video and the full written script on this page.</p>
+    {% if site.social.youtube != "" %}<p><a class="btn" href="{{ site.social.youtube }}" target="_blank" rel="noopener">Subscribe on YouTube</a></p>{% endif %}
+    <p class="fine">Want to know when it launches? Join the newsletter or email <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+  </div>
+  {% endif %}
+</section>

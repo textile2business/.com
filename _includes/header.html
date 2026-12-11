@@ -7,6 +7,7 @@
   <nav class="menu"><div class="wrap scroll">
     <a href="{{ '/' | relative_url }}">Home</a>
     {% for c in site.nav_categories %}<a href="{{ '/categories/' | relative_url }}#{{ c | slugify }}">{{ c }}</a>{% endfor %}
+    <a class="nav-learn" href="{{ '/learn/' | relative_url }}">Learn Textile</a>
     <a href="{{ '/about/' | relative_url }}">About</a>
     <a href="{{ '/contact/' | relative_url }}">Contact</a>
   </div></nav>

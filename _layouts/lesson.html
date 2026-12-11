@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{% assign course = site.courses | where: "slug", page.course | first %}
+{% assign ls = site.lessons | where: "course", page.course | sort: "lesson" %}
+{% for l in ls %}{% if l.url == page.url %}{% assign i = forloop.index0 %}{% endif %}{% endfor %}
+{% assign prev_i = i | minus: 1 %}{% assign next_i = i | plus: 1 %}
+<article class="wrap article lesson">
+  {% if course %}<a class="kicker" href="{{ course.url | relative_url }}">{{ course.title }} · Lesson {{ page.lesson }}</a>{% endif %}
+  <h1>{{ page.title }}</h1>
+  {% if page.summary %}<p class="standfirst">{{ page.summary }}</p>{% endif %}
+  {% if page.youtube and page.youtube != "" %}
+  {% include yt-id.html link=page.youtube %}
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ yt }}" title="{{ page.title | escape }}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <p class="meta"><a href="https://www.youtube.com/watch?v={{ yt }}" target="_blank" rel="noopener">Watch on YouTube</a>{% if page.duration %} · {{ page.duration }}{% endif %}</p>
+  {% endif %}
+  <h2 class="script-h">Lesson script</h2>
+  <div class="body">{{ content }}</div>
+  <nav class="lesson-nav">
+    {% if i > 0 %}{% assign p = ls[prev_i] %}<a class="prev" href="{{ p.url | relative_url }}"><small>← Previous lesson</small>{{ p.title }}</a>{% else %}<span></span>{% endif %}
+    {% if next_i < ls.size %}{% assign n = ls[next_i] %}<a class="next" href="{{ n.url | relative_url }}"><small>Next lesson →</small>{{ n.title }}</a>{% endif %}
+  </nav>
+  {% if course %}
+  <div class="related">
+    <h3>All lessons in {{ course.title }}</h3>
+    <ol class="lesson-list small">{% for l in ls %}<li{% if l.url == page.url %} class="here"{% endif %}><a href="{{ l.url | relative_url }}"><span class="num">{{ l.lesson }}</span><span class="lt">{{ l.title }}</span></a></li>{% endfor %}</ol>
+  </div>
+  {% endif %}
+  {% include share.html %}
+</article>

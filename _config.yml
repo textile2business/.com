@@ -35,7 +35,21 @@ nav_categories:
   - Bangladesh RMG
   - UK and EU Market
   - Sustainability
+# Learn Textile: courses and lessons (see HOW-TO-ADD-COURSES.md)
+collections:
+  courses:
+    output: true
+    permalink: /learn/:name/
+  lessons:
+    output: true
+    permalink: /learn/:path/
+defaults:
+  - scope: { path: "", type: courses }
+    values: { layout: course }
+  - scope: { path: "", type: lessons }
+    values: { layout: lesson }
 exclude:
+  - HOW-TO-ADD-COURSES.md
   - README.md
   - HOW-TO-ADD-POSTS.md
   - NEWSLETTER-SETUP.md

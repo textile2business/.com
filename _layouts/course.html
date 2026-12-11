@@ -1,0 +1,17 @@
+---
+layout: default
+---
+{% assign ls = site.lessons | where: "course", page.slug | sort: "lesson" %}
+<article class="wrap article course">
+  <a class="kicker" href="{{ '/learn/' | relative_url }}">← Learn Textile</a>
+  <h1>{{ page.title }}</h1>
+  {% if page.description %}<p class="standfirst">{{ page.description }}</p>{% endif %}
+  <p class="meta">{{ ls.size }} lesson{% if ls.size != 1 %}s{% endif %}{% if page.level %} · {{ page.level }}{% endif %}{% if page.playlist %} · <a href="{{ page.playlist }}" target="_blank" rel="noopener">Watch the full playlist on YouTube</a>{% endif %}</p>
+  {% if content != "" %}<div class="body">{{ content }}</div>{% endif %}
+  <h2 class="rule">Lessons</h2>
+  {% if ls.size > 0 %}
+  <ol class="lesson-list">
+    {% for l in ls %}<li><a href="{{ l.url | relative_url }}"><span class="num">{{ l.lesson }}</span><span class="lt">{{ l.title }}</span>{% if l.duration %}<span class="dur">{{ l.duration }}</span>{% endif %}</a></li>{% endfor %}
+  </ol>
+  {% else %}<p class="empty">Lessons coming soon.</p>{% endif %}
+</article>

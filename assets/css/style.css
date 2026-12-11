@@ -121,3 +121,35 @@ main{min-height:50vh}
 .share span{font-weight:600;margin-right:4px}
 .share .sh{color:#fff;text-decoration:none;padding:7px 14px;border-radius:4px;font-weight:600;font-size:14px}
 .sh-x{background:#111}.sh-li{background:#0a66c2}.sh-fb{background:#1877f2}.sh-wa{background:#1fa855}
+/* Learn Textile: courses and lessons */
+.menu a.nav-learn{color:var(--indigo);font-weight:700}
+.learn{padding:34px 0 60px}
+.learn-hero h1{font-size:clamp(30px,4.4vw,44px);margin:0 0 10px}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.course-card{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.course-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.course-band{height:110px;display:flex;align-items:flex-end;padding:12px;background:repeating-linear-gradient(45deg,#1f4e8c 0 10px,#24599e 10px 20px)}
+.course-band span{background:rgba(255,255,255,.93);padding:3px 10px;border-radius:3px;font-size:13px;font-weight:600}
+.course-card:nth-child(3n+2) .course-band{background:repeating-linear-gradient(45deg,#1ea0e6 0 10px,#3aaeea 10px 20px)}
+.course-card:nth-child(3n+3) .course-band{background:repeating-linear-gradient(45deg,#0a7a4a 0 10px,#138757 10px 20px)}
+.course-txt{padding:16px 18px 18px}
+.course-txt h4{font-size:19px;margin:0 0 6px}
+.course-txt p{margin:0 0 10px;color:#4a4f5a;font-size:15px}
+.learn-empty{text-align:center;max-width:620px;margin:30px auto 0;padding:34px 24px;background:#fff;border:1px solid var(--line);border-top:4px solid #1f4e8c;border-radius:6px}
+.learn-empty h2{margin:0 0 10px}
+.lesson-list{list-style:none;padding:0;margin:0}
+.lesson-list li a{display:flex;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);text-decoration:none}
+.lesson-list li a:hover .lt{color:var(--indigo)}
+.lesson-list .num{flex:none;width:32px;height:32px;border-radius:50%;background:#1f4e8c;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.lesson-list .lt{flex:1;font-weight:500}
+.lesson-list .dur{color:var(--muted);font-size:14px}
+.lesson-list.small li a{padding:8px 2px}
+.lesson-list .here .num{background:#0a7a4a}.lesson-list .here .lt{font-weight:700}
+.video{position:relative;aspect-ratio:16/9;margin:18px 0 6px;background:#000;border-radius:6px;overflow:hidden}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.script-h{font-size:24px;margin:30px 0 4px;padding-top:14px;border-top:1px solid var(--line)}
+.lesson-nav{display:flex;justify-content:space-between;gap:16px;margin:34px 0 10px}
+.lesson-nav a{flex:1;max-width:48%;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:6px;padding:12px 14px;font-weight:600}
+.lesson-nav a:hover{border-color:#1f4e8c}
+.lesson-nav small{display:block;color:var(--muted);font-weight:500}
+.lesson-nav .next{text-align:right;margin-left:auto}

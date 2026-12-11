@@ -1,0 +1,1 @@
+{%- assign yt = include.link | default: "" | strip | split: "v=" | last | split: "&" | first | split: "youtu.be/" | last | split: "?" | first | split: "/" | last -%}
