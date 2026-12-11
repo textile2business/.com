@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "The UK textile and apparel market in one infographic"
-date: 2026-12-11 15:00:00 +0600
+date: 2026-12-11 14:30:00 +0600
 category: UK and EU Market
 summary: "Key facts on the UK fashion and textile market: its value to the economy, clothing imports and exports, the top supplier countries and textile waste."
 image: /assets/social/2026-12-11-uk-textile-apparel-market-infographic.jpg
