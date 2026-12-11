@@ -4,6 +4,7 @@ title: "Top 10 textile and garment news: 11 December 2026"
 date: 2026-12-11 06:00:00 +0000
 category: Industry News
 summary: "Bangladesh garment owners seek a salary fund, the USDA cuts the US cotton crop, US textile imports fall 3% and Europe's mills push back on cheap Chinese imports."
+image: /assets/social/2026-12-11-top-10-textile-news-11-december-2026.jpg
 ---
 Here are the ten stories we think matter most to textile and garment businesses today. Each one is a short summary in our own words, with a link to the original report so you can read more.
 
