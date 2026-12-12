@@ -4,6 +4,7 @@ title: "Top 10 textile and garment news: 12 December 2026"
 date: 2026-12-12 06:00:00 +0000
 category: Industry News
 summary: "Bangladesh exporters press buyers to share wage costs, Bangladesh's apparel exports to the US dip 2.3%, the EU plans a new fee on small parcels and US cotton spot prices climb."
+image: /assets/social/2026-12-12-top-10-textile-news-12-december-2026.jpg
 ---
 Here are the ten stories we think matter most to textile and garment businesses today. Each one is a short summary in our own words, with a link to the original report so you can read more.
 
