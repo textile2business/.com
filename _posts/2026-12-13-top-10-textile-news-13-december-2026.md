@@ -7,6 +7,7 @@ summary: "India and Canada conclude a trade deal that removes duties on garments
 hero_topics: [agreement, online-parcels, eu-policy]
 hero: /assets/news/headers/2026-12-13-top-10-textile-news-13-december-2026.jpg
 hero_alt: "Textile2Business header for Top 10 textile and garment news: 13 December 2026"
+image: /assets/social/2026-12-13-top-10-textile-news-13-december-2026.jpg
 ---
 Here are the ten stories we think matter most to textile and garment businesses today. Each one is a short summary in our own words, with a link to the original report so you can read more.
 
