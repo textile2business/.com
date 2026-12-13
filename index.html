@@ -7,7 +7,7 @@ title: Home
   <div class="main-col">
     {% if lead %}
     <a class="lead" href="{{ lead.url | relative_url }}">
-      <div class="art art-{{ lead.category | slugify }}"><span>{{ lead.category }}</span></div>
+      <div class="art art-{{ lead.category | slugify }}"{% if lead.hero %} style="background:url({{ lead.hero | relative_url }}) center/cover"{% endif %}><span>{{ lead.category }}</span></div>
       <div>
         <span class="kicker">{{ lead.category }}</span>
         <h2>{{ lead.title }}</h2>
@@ -20,7 +20,7 @@ title: Home
     <div class="cards">
       {% for p in site.posts offset:1 %}
       <a class="card" href="{{ p.url | relative_url }}">
-        <div class="art sm art-{{ p.category | slugify }}"></div>
+        <div class="art sm art-{{ p.category | slugify }}"{% if p.hero %} style="background:url({{ p.hero | relative_url }}) center/cover"{% endif %}></div>
         <span class="kicker">{{ p.category }}</span>
         <h4>{{ p.title }}</h4>
         <p>{{ p.summary | default: p.excerpt | strip_html | truncate: 140 }}</p>

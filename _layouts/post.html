@@ -6,6 +6,7 @@ layout: default
   <h1>{{ page.title }}</h1>
   {% if page.summary %}<p class="standfirst">{{ page.summary }}</p>{% endif %}
   <p class="meta">{{ page.date | date: "%-d %B %Y" }} · {{ page.author | default: "Textile2Business" }} · {{ content | number_of_words | divided_by: 200 | plus: 1 }} min read</p>
+  {% if page.hero %}<figure class="hero"><img src="{{ page.hero | relative_url }}" alt="{{ page.hero_alt | default: page.title | escape }}" width="1200" height="675"></figure>{% endif %}
   <div class="body">{{ content }}</div>
   <p class="disclaimer">This article is general information, not legal, financial or trade advice. Always check current rules with official sources before you make business decisions.</p>
   {% include share.html %}
