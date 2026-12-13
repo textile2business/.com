@@ -5,10 +5,15 @@ date: 2026-12-10 12:45:00 +0600
 category: Sourcing Guides
 summary: "The sections every tech pack needs, so you get accurate quotes and samples first time."
 image: /assets/social/2026-12-10-how-to-write-a-tech-pack.jpg
+hero_topics: [garment-factory, technology, yarn-fibre]
+hero: /assets/news/headers/2026-12-10-how-to-write-a-tech-pack.jpg
+hero_alt: "Textile2Business header for How to write a garment tech pack factories will love"
 ---
 A **tech pack** (technical package) is the instruction manual for your garment. A clear tech pack means faster quotes, fewer sample rounds and fewer surprises in bulk production.
 
 ## What to include
+
+![Illustration: Garment making](/assets/news/topics/garment-factory.jpg){: .story-img loading="lazy"}
 
 **1. Cover page**
 Style name and number, season, brand, date and version number. Update the version every time something changes.
@@ -35,6 +40,8 @@ Print and embroidery files with size and placement, plus main label, care label 
 How to fold, polybag, ticket and pack the garment, carton sizes and how to mix sizes in each carton.
 
 ## Tips
+
+![Illustration: Technology and automation](/assets/news/topics/technology.jpg){: .story-img loading="lazy"}
 
 - Use photos of a reference garment if you have one.
 - Keep one master file and send updates with a new version number.

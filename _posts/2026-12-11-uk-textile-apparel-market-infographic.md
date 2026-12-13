@@ -5,6 +5,9 @@ date: 2026-12-11 14:30:00 +0600
 category: UK and EU Market
 summary: "Key facts on the UK fashion and textile market: its value to the economy, clothing imports and exports, the top supplier countries and textile waste."
 image: /assets/social/2026-12-11-uk-textile-apparel-market-infographic.jpg
+hero_topics: [uk-market, retail-fashion, trade-data]
+hero: /assets/news/headers/2026-12-11-uk-textile-apparel-market-infographic.jpg
+hero_alt: "Textile2Business header for The UK textile and apparel market in one infographic"
 ---
 The UK is one of the world's biggest markets for clothing, and most of what it buys is made overseas. This infographic brings together the latest official and industry figures in one place.
 

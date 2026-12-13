@@ -1,4 +1,5 @@
-"""Make a 1200x675 header picture for each post that lists `hero_topics:`.
+"""Make a 1200x675 header picture for every post (topics from `hero_topics:`,
+or picked by category when that line is missing).
 
 Example front matter in a daily news post:
     hero_topics: [wages-pay, trade-data, eu-policy]
@@ -8,6 +9,7 @@ date, and adds `hero:` and `hero_alt:` to the front matter. Posts that already
 have `hero:` are skipped, so it is safe to run again.
 """
 import os, re, sys, datetime
+FM = ""
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -17,6 +19,14 @@ OUT = os.path.join(ROOT, "assets", "news", "headers")
 FONTS = os.path.join(ROOT, ".github", "fonts")
 LOGO = os.path.join(ROOT, "assets", "img", "logo-512.png")
 W, H, LEFT = 1200, 675, 430
+# Used when a post has no hero_topics line
+DEFAULTS = {
+    "Industry News": ["trade-data", "shipping-exports", "retail-fashion"],
+    "Sourcing Guides": ["garment-factory", "factory-safety", "shipping-exports"],
+    "Bangladesh RMG": ["garment-factory", "workers", "trade-data"],
+    "UK and EU Market": ["uk-market", "eu-policy", "retail-fashion"],
+    "Sustainability": ["sustainability", "chemicals-compliance", "cotton"],
+}
 
 
 def font(name, size):
@@ -54,9 +64,17 @@ def render(topics, date, title, path):
         d.text((44, 355), "textile and", font=font("Inter-Bold.otf", 44), fill="#ffffff")
         d.text((44, 405), "garment news", font=font("Inter-Bold.otf", 44), fill="#ffffff")
     else:
-        y = 220
-        for ln in _wrap(d, title, font("Inter-Bold.otf", 40), LEFT - 80)[:5]:
-            d.text((44, y), ln, font=font("Inter-Bold.otf", 40), fill="#ffffff"); y += 50
+        cat = re.search(r"^category:\s*(.+)$", FM, re.M)
+        d.text((44, 190), (cat.group(1).strip().strip("\"'") if cat else "Textile2Business").upper(), font=font("Inter-SemiBold.otf", 26), fill="#c9a227")
+        for size in range(46, 24, -2):
+            tf = font("Inter-Bold.otf", size)
+            lines = _wrap(d, title, tf, LEFT - 84)
+            lh = int(size * 1.2)
+            if len(lines) * lh <= 270:
+                break
+        y = 232
+        for ln in lines:
+            d.text((44, y), ln, font=tf, fill="#ffffff"); y += lh
     ds = date.strftime("%-d %B %Y")
     df = font("Inter-SemiBold.otf", 30)
     d.rounded_rectangle([44, 520, 44 + d.textlength(ds, font=df) + 40, 572], radius=26, fill="#b23a2e")
@@ -85,15 +103,21 @@ def main():
             continue
         fm = m.group(1)
         ht = re.search(r"^hero_topics:\s*\[(.*?)\]", fm, re.M)
-        if not ht or re.search(r"^hero:", fm, re.M):
+        if re.search(r"^hero:", fm, re.M):
             continue
-        topics = [x.strip().strip("\"'") for x in ht.group(1).split(",") if x.strip()]
+        if ht:
+            topics = [x.strip().strip("\"'") for x in ht.group(1).split(",") if x.strip()]
+        else:  # no hero_topics: pick pictures that suit the post's section
+            cm = re.search(r"^category:\s*(.+)$", fm, re.M)
+            topics = DEFAULTS.get(cm.group(1).strip().strip("\"'") if cm else "", DEFAULTS["Industry News"])
         topics = [x for x in topics if os.path.exists(os.path.join(TOPICS, x + ".jpg"))] or ["trade-data"]
         dm = re.match(r"(\d{4})-(\d{2})-(\d{2})", fn)
         date = datetime.date(*map(int, dm.groups())) if dm else datetime.date.today()
         t = re.search(r"^title:\s*(.+)$", fm, re.M)
         title = t.group(1).strip().strip("\"'") if t else ""
         name = os.path.splitext(fn)[0] + ".jpg"
+        global FM
+        FM = fm
         render(topics, date, title, os.path.join(OUT, name))
         alt = f"Textile2Business header for {title}" if title else "Textile2Business header"
         text = text.replace(fm, fm + f"\nhero: /assets/news/headers/{name}\nhero_alt: \"{alt.replace(chr(34), '')}\"", 1)

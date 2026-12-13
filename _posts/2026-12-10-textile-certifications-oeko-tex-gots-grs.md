@@ -5,10 +5,15 @@ date: 2026-12-10 09:00:00 +0600
 category: Sustainability
 summary: "A plain-language guide to the product labels and factory audits that buyers in the UK and Europe often ask for."
 image: /assets/social/2026-12-10-textile-certifications-oeko-tex-gots-grs.jpg
+hero_topics: [chemicals-compliance, sustainability, factory-safety]
+hero: /assets/news/headers/2026-12-10-textile-certifications-oeko-tex-gots-grs.jpg
+hero_alt: "Textile2Business header for Textile certifications made simple: OEKO-TEX, GOTS, GRS and more"
 ---
 Buyers increasingly ask suppliers to prove that products are safe, responsibly made, or made from organic or recycled materials. Certifications are how factories show this. They fall into two broad groups: **product and material certifications**, and **social and factory audits**.
 
 ## Product and material certifications
+
+![Illustration: Chemicals and compliance](/assets/news/topics/chemicals-compliance.jpg){: .story-img loading="lazy"}
 
 **OEKO-TEX STANDARD 100**
 Tests textiles at every stage of processing for a long list of harmful substances. A label shows the product has been tested and passed. It is not an organic standard.
@@ -24,6 +29,8 @@ Verifies recycled content and includes social, environmental and chemical requir
 
 ## Social and factory audits
 
+![Illustration: Factory safety and audits](/assets/news/topics/factory-safety.jpg){: .story-img loading="lazy"}
+
 These check working conditions, health and safety, wages and working hours at the factory.
 
 - **amfori BSCI:** a widely used code of conduct and audit system, popular with European buyers.
@@ -31,6 +38,8 @@ These check working conditions, health and safety, wages and working hours at th
 - **WRAP:** a certification programme focused on lawful, humane and ethical manufacturing.
 
 ## Tips for buyers
+
+![Illustration: Fashion retail](/assets/news/topics/retail-fashion.jpg){: .story-img loading="lazy"}
 
 - Ask for the actual certificate and check that it is current and covers the right factory and product.
 - Remember that transaction certificates are often needed to prove that a specific shipment is certified.
