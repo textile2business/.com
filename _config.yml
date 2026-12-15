@@ -50,6 +50,7 @@ defaults:
     values: { layout: lesson }
 exclude:
   - HOW-TO-ADD-COURSES.md
+  - LESSON-PLAN.md
   - README.md
   - HOW-TO-ADD-POSTS.md
   - NEWSLETTER-SETUP.md
