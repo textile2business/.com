@@ -7,6 +7,7 @@ summary: "India and the US sign an interim trade deal covering apparel and texti
 hero_topics: [trade-tariffs, wages-pay, factory-safety]
 hero: /assets/news/headers/2026-12-15-top-10-textile-news-15-december-2026.jpg
 hero_alt: "Textile2Business header for Top 10 textile and garment news: 15 December 2026"
+image: /assets/social/2026-12-15-top-10-textile-news-15-december-2026.jpg
 ---
 Here are the ten stories we think matter most to textile and garment businesses today. Each one is a short summary in our own words, with a link to the original report so you can read more.
 
