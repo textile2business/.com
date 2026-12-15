@@ -80,3 +80,19 @@ Add the line `published: false` under the first `---` to hide a course or lesson
 
 There is a hidden example in `_courses/example-course.md` and `_lessons/example-course/01-example-lesson.md`.
 You can copy them. They stay hidden because they have `published: false`.
+
+## Pictures in lessons
+
+Every lesson has 3-4 of our own teaching pictures (diagrams), saved in `assets/learn/<course>/`.
+They are drawn by small Python scripts (`.github/scripts/lesson_figures.py` has the shared style and icons;
+`.github/scripts/lesson_figs/` has one script per lesson). We never copy photos from other websites.
+
+- Top picture: add `image: /assets/learn/textile-basics/01-picture.jpg` to the front matter. It shows at the top
+  of the lesson (only while the lesson has no YouTube video) and is used when the lesson is shared on social media.
+- Picture inside the text, with a caption:
+
+```
+<figure class="lesson-fig"><img src="/assets/learn/textile-basics/01-picture.svg" alt="What the picture shows" loading="lazy"><figcaption>Short caption.</figcaption></figure>
+```
+
+You can also upload your own photo (for example a factory photo you took) into `assets/learn/` and use its name in the same line.

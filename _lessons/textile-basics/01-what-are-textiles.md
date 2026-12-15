@@ -4,6 +4,8 @@ course: textile-basics
 lesson: 1
 youtube: ""
 duration: "6 min"
+image: /assets/learn/textile-basics/01-fibre-to-garment.jpg
+image_alt: "Fibre, yarn, fabric and garment shown as four steps"
 summary: "Learn what the word textile means and follow the simple journey from fibre to yarn, fabric and a finished garment."
 ---
 Hello and welcome to Textile Basics, a free beginner course from Textile2Business.
@@ -28,6 +30,8 @@ The easiest way to understand textiles is to remember three words in order: fibr
 
 **Fabric** is made from yarn. There are two main ways to do it. In **weaving**, two sets of yarn cross each other at right angles on a machine called a loom. In **knitting**, one yarn is formed into rows of loops that hold onto each other. There is also a third group called **non-woven** fabric, where fibres are bonded together directly without making yarn first.
 
+<figure class="lesson-fig"><img src="/assets/learn/textile-basics/01-woven-knit-nonwoven.svg" alt="Diagrams of woven, knitted and non-woven fabric structures" loading="lazy" width="1200" height="675"><figcaption>Woven fabric has yarns crossing at right angles, knitted fabric is made of loops, and non-woven fabric is bonded fibres.</figcaption></figure>
+
 A simple example: a woven cotton shirt and a knitted cotton T-shirt can start from the same cotton fibre. The difference is in how the yarn is turned into fabric. That is why a T-shirt stretches and a formal shirt does not.
 
 ## The journey from fibre to finished fabric
@@ -40,6 +44,8 @@ Now let's walk through the journey step by step. Don't worry about remembering e
 4. **Wet processing.** The grey fabric is cleaned and prepared, then dyed a colour or printed with a design.
 5. **Finishing.** Extra treatments give the fabric its final feel and performance, for example making it softer or controlling how much it shrinks when washed.
 
+<figure class="lesson-fig"><img src="/assets/learn/textile-basics/01-five-steps.svg" alt="Five steps: fibre, spinning, fabric making, wet processing, finishing" loading="lazy" width="1200" height="675"><figcaption>The five main steps from fibre to finished fabric.</figcaption></figure>
+
 At the end of this journey we have finished fabric, ready to be cut and sewn.
 
 ## From fabric to garment
@@ -49,6 +55,8 @@ The last part of the journey is garment making. A buyer, such as a brand or reta
 In production, the fabric is laid out and cut into pattern pieces. Sewing operators join the pieces together on a production line. Then come trims like buttons, zips and labels, followed by washing or pressing, quality checks, packing and shipping.
 
 Here is a real-world way to picture it. A UK high street retailer might order basic T-shirts from a knit factory in Bangladesh. The cotton fibre may be grown in one country, spun into yarn in another, knitted and dyed in Bangladesh, sewn into T-shirts in Dhaka or Chattogram, and then shipped to a warehouse in the UK. One simple T-shirt can travel through several countries before it reaches the shop.
+
+<figure class="lesson-fig"><img src="/assets/learn/textile-basics/01-garment-journey.svg" alt="Map-style diagram of a T-shirt travelling from cotton farm to a UK warehouse" loading="lazy" width="1200" height="675"><figcaption>An example journey: the countries shown are illustrative, real supply chains vary.</figcaption></figure>
 
 ## Why this matters if you work in the trade
 

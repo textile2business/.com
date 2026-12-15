@@ -13,6 +13,8 @@ layout: default
   {% include yt-id.html link=page.youtube %}
   <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ yt }}" title="{{ page.title | escape }}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
   <p class="meta"><a href="https://www.youtube.com/watch?v={{ yt }}" target="_blank" rel="noopener">Watch on YouTube</a>{% if page.duration %} · {{ page.duration }}{% endif %}</p>
+  {% elsif page.image %}
+  <figure class="lesson-fig lesson-hero"><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" width="1200" height="675"></figure>
   {% endif %}
   <h2 class="script-h">Lesson script</h2>
   <div class="body">{{ content }}</div>

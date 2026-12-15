@@ -156,3 +156,7 @@ main{min-height:50vh}
 .lesson-nav a:hover{border-color:#1f4e8c}
 .lesson-nav small{display:block;color:var(--muted);font-weight:500}
 .lesson-nav .next{text-align:right;margin-left:auto}
+.lesson-fig{margin:22px 0 26px}
+.lesson-fig img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line);background:var(--paper)}
+.lesson-fig figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center}
+.lesson-hero{margin-top:18px}

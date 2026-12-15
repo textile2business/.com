@@ -1,0 +1,114 @@
+"""T2B lesson figure kit: draws simple teaching diagrams (SVG) for Learn Textile lessons.
+
+Use from another script:
+    import sys; sys.path.insert(0, ".github/scripts")
+    from lesson_figures import *
+    svg = canvas("Fibre to garment", body)   # body = SVG shapes for a 1200x675 canvas
+    save("assets/learn/textile-basics/01-flow.svg", svg)
+
+All pictures are our own drawings (no photos from other websites).
+Building blocks below: step(), arrow(), label(), and icons cotton(), cone(), woven(), knit(),
+nonwoven(), tshirt(), shirt(), factory(), ship(), sheep(), cocoon(), flax(), drop(), beaker(),
+needle(), scissors(), box(), magnifier(), tag(), roll(), map_pin(). Add new icons here when needed.
+"""
+import math, os
+DENIM="#1f4e8c"; SKY="#1ea0e6"; GREEN="#0a7a4a"; CREAM="#fdfcf9"; PAPER="#f4f0e6"; INK="#1b1d22"
+RED="#b23a2e"; GOLD="#c9a227"; TAN="#d9c9a3"; BROWN="#8a5a3b"; GREY="#9aa1ad"; MUTED="#5d6270"
+FONT='font-family="Inter, Segoe UI, Roboto, Arial, sans-serif"'
+
+def canvas(caption, body, w=1200, h=675):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{esc(caption)}">'
+            f'<defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e8e1cf" stroke-width="1"/></pattern>'
+            f'<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="{INK}"/></marker></defs>'
+            f'<rect width="{w}" height="{h}" fill="{PAPER}"/><rect width="{w}" height="{h}" fill="url(#g)"/>'
+            f'{body}{pill(caption, h)}</svg>')
+
+def esc(t): return str(t).replace("&","&amp;").replace("<","&lt;").replace(">","&gt;").replace('"',"&quot;")
+def pill(t, h=675):
+    w = 40 + 9.6*len("T2B illustration · "+t)
+    return (f'<rect x="24" y="{h-51}" width="{w:.0f}" height="34" rx="17" fill="{INK}" opacity=".78"/>'
+            f'<text x="42" y="{h-28}" {FONT} font-size="17" font-weight="700" fill="#fff">T2B illustration · {esc(t)}</text>')
+def label(x, y, t, size=24, weight=700, fill=INK, anchor="middle"):
+    return f'<text x="{x}" y="{y}" {FONT} font-size="{size}" font-weight="{weight}" fill="{fill}" text-anchor="{anchor}">{esc(t)}</text>'
+def title(t, sub=""):
+    s = label(600, 70, t, 38, 800)
+    return s + (label(600, 108, sub, 21, 500, MUTED) if sub else "")
+def arrow(x1, y1, x2, y2, w=5, col=INK):
+    return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{col}" stroke-width="{w}" marker-end="url(#ah)"/>'
+def card(x, y, w, h, fill="#fff", stroke="#e4e0d6", top=None):
+    s = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{fill}" stroke="{stroke}" stroke-width="2"/>'
+    if top: s += f'<rect x="{x}" y="{y}" width="{w}" height="8" rx="4" fill="{top}"/>'
+    return s
+def step(x, y, n, t, col=DENIM, r=26):
+    return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="{col}"/>' + label(x, y+8, n, 24, 800, "#fff"))
+def g(x, y, s, inner): return f'<g transform="translate({x},{y}) scale({s})">{inner}</g>'
+
+# ---- icons, drawn around (0,0), about 160px tall at scale 1 ----
+def cotton():
+    stem = f'<path d="M0,80 V30" stroke="{BROWN}" stroke-width="10" stroke-linecap="round"/>'
+    bracts = (f'<path d="M0,40 C-30,40 -60,20 -70,0 C-40,0 -15,15 0,40z" fill="#5e7d4a"/>'
+              f'<path d="M0,40 C30,40 60,20 70,0 C40,0 15,15 0,40z" fill="#5e7d4a"/>')
+    boll = (f'<circle cx="-34" cy="-6" r="40" fill="#fff" stroke="#e1d9c6" stroke-width="3"/><circle cx="34" cy="-6" r="40" fill="#fff" stroke="#e1d9c6" stroke-width="3"/>'
+            f'<circle cx="0" cy="-40" r="42" fill="#fff" stroke="#e1d9c6" stroke-width="3"/>')
+    return stem + boll + bracts
+def cone(col=DENIM):
+    stripes = "".join(f'<line x1="-46" y1="{y}" x2="46" y2="{y-10}" stroke="rgba(255,255,255,.35)" stroke-width="4"/>' for y in range(-50, 70, 18))
+    return (f'<path d="M-30,-70 H30 L50,70 H-50z" fill="{col}"/>{stripes}<rect x="-12" y="-82" width="24" height="16" fill="{TAN}"/>'
+            f'<ellipse cx="0" cy="72" rx="62" ry="14" fill="{TAN}"/>')
+def woven(c1=DENIM, c2=SKY, n=6, size=150):
+    s = size/n; o = -size/2; out = f'<rect x="{o}" y="{o}" width="{size}" height="{size}" fill="{c2}"/>'
+    for i in range(n):
+        for j in range(n):
+            if (i+j) % 2 == 0: out += f'<rect x="{o+i*s+2}" y="{o+j*s+2}" width="{s-4}" height="{s-4}" rx="3" fill="{c1}"/>'
+            else: out += f'<rect x="{o+i*s+2}" y="{o+j*s+2}" width="{s-4}" height="{s-4}" rx="3" fill="{c2}" stroke="rgba(0,0,0,.08)"/>'
+    return out
+def knit(col=GREEN, rows=5, cols=5, size=150):
+    o = -size/2; sx = size/cols; sy = size/rows; out = f'<rect x="{o}" y="{o}" width="{size}" height="{size}" fill="#cfe7da"/>'
+    for r in range(rows):
+        for c in range(cols):
+            x = o + c*sx + sx/2; y = o + r*sy + sy/2
+            out += f'<path d="M{x-sx*0.38},{y-sy*0.4} Q{x},{y+sy*0.6} {x+sx*0.38},{y-sy*0.4}" fill="none" stroke="{col}" stroke-width="7" stroke-linecap="round"/>'
+    return out
+def nonwoven(col=GOLD, size=150, seed=7):
+    o = -size/2; out = f'<rect x="{o}" y="{o}" width="{size}" height="{size}" fill="#f1e6c4"/>'; r = seed
+    for k in range(34):
+        r = (r*9301 + 49297) % 233280; a = r/233280*math.pi
+        r = (r*9301 + 49297) % 233280; x = o + 10 + r/233280*(size-20)
+        r = (r*9301 + 49297) % 233280; y = o + 10 + r/233280*(size-20)
+        out += f'<line x1="{x-28*math.cos(a):.0f}" y1="{y-28*math.sin(a):.0f}" x2="{x+28*math.cos(a):.0f}" y2="{y+28*math.sin(a):.0f}" stroke="{col if k%2 else BROWN}" stroke-width="4" stroke-linecap="round"/>'
+    return out
+def tshirt(col=DENIM):
+    return (f'<path d="M-40,-70 l-60,30 l22,48 l28,-12 v104 h100 v-104 l28,12 l22,-48 l-60,-30 q-30,26 -60,0z" fill="{col}"/>'
+            f'<path d="M-40,-70 q30,26 60,0" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="5"/>')
+def shirt(col="#fff"):
+    return (tshirt(col).replace('l28,-12 v104 h100 v-104 l28,12', 'l28,-12 v104 h100 v-104 l28,12')
+            + f'<line x1="-10" y1="-58" x2="-10" y2="100" stroke="{GREY}" stroke-width="3"/>'
+            + "".join(f'<circle cx="-2" cy="{y}" r="4" fill="{GREY}"/>' for y in (-30, 0, 30, 60)))
+def factory(col=DENIM):
+    return (f'<path d="M-90,70 V-10 L-50,-40 V-10 L-10,-40 V-10 L30,-40 V-10 L70,-40 V70z" fill="{col}"/>'
+            f'<rect x="50" y="-90" width="22" height="60" fill="{INK}"/>'
+            + "".join(f'<rect x="{x}" y="10" width="26" height="22" fill="{GOLD}"/>' for x in (-72, -30, 12)) +
+            f'<rect x="-14" y="40" width="28" height="30" fill="{INK}"/>')
+def ship(col=RED):
+    boxes = "".join(f'<rect x="{x}" y="-40" width="34" height="30" fill="{c}"/>' for x, c in zip(range(-70, 70, 38), [DENIM, GOLD, GREEN, SKY]))
+    return (f'{boxes}<path d="M-100,-10 H100 L80,40 H-80z" fill="{col}"/><rect x="60" y="-70" width="24" height="60" fill="#fff"/>'
+            f'<path d="M-120,55 q20,-12 40,0 t40,0 t40,0 t40,0 t40,0 t40,0" fill="none" stroke="{SKY}" stroke-width="6"/>')
+def sheep():
+    wool = "".join(f'<circle cx="{x}" cy="{y}" r="30" fill="#fff" stroke="#e1d9c6" stroke-width="2"/>' for x, y in [(-50,-10),(-15,-30),(25,-25),(55,0),(20,15),(-25,15)])
+    return (f'<rect x="-45" y="20" width="12" height="50" fill="{INK}"/><rect x="25" y="20" width="12" height="50" fill="{INK}"/>{wool}'
+            f'<ellipse cx="85" cy="-20" rx="24" ry="30" fill="{INK}"/>')
+def cocoon(): return f'<ellipse cx="0" cy="0" rx="70" ry="44" fill="#fff6dc" stroke="{TAN}" stroke-width="4"/>' + "".join(f'<path d="M{x},-38 q12,38 0,76" fill="none" stroke="{TAN}" stroke-width="2"/>' for x in range(-50, 60, 20))
+def flax(): return "".join(f'<path d="M{x},80 Q{x+10},0 {x+4},-70" stroke="{GREEN}" stroke-width="6" fill="none"/><circle cx="{x+4}" cy="-78" r="12" fill="#6fa8dc"/>' for x in (-40, -10, 20, 50))
+def drop(col=SKY): return f'<path d="M0,-70 C40,-10 55,20 55,40 A55,55 0 0 1 -55,40 C-55,20 -40,-10 0,-70z" fill="{col}"/>'
+def beaker(col=RED): return f'<path d="M-35,-70 V-10 L-70,60 H70 L35,-10 V-70z" fill="#fff" stroke="{INK}" stroke-width="5"/><path d="M-55,30 L-70,60 H70 L55,30z" fill="{col}"/>'
+def needle(): return f'<line x1="-70" y1="60" x2="70" y2="-60" stroke="{GREY}" stroke-width="8" stroke-linecap="round"/><ellipse cx="58" cy="-50" rx="8" ry="4" fill="{PAPER}" transform="rotate(-40 58 -50)"/><path d="M58,-50 C10,-80 -40,-20 -80,-40" stroke="{RED}" stroke-width="4" fill="none"/>'
+def scissors(): return f'<circle cx="-40" cy="50" r="24" fill="none" stroke="{RED}" stroke-width="10"/><circle cx="40" cy="50" r="24" fill="none" stroke="{RED}" stroke-width="10"/><line x1="-25" y1="32" x2="45" y2="-70" stroke="{GREY}" stroke-width="12"/><line x1="25" y1="32" x2="-45" y2="-70" stroke="{GREY}" stroke-width="12"/>'
+def box(): return f'<rect x="-70" y="-50" width="140" height="110" rx="6" fill="#c9a77a" stroke="#8a6a44" stroke-width="4"/><rect x="-12" y="-50" width="24" height="110" fill="#e8d9b8"/>'
+def magnifier(): return f'<circle cx="-15" cy="-15" r="50" fill="#e6f3fb" stroke="{INK}" stroke-width="10"/><line x1="22" y1="22" x2="70" y2="70" stroke="{INK}" stroke-width="16" stroke-linecap="round"/>'
+def tag(t="100% COTTON"): return f'<path d="M-80,-40 H50 L80,0 L50,40 H-80z" fill="#fff" stroke="{INK}" stroke-width="4"/><circle cx="52" cy="0" r="7" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>' + label(-15, 8, t, 20, 800)
+def roll(col=DENIM): return f'<rect x="-80" y="-45" width="140" height="90" fill="{col}"/><ellipse cx="60" cy="0" rx="22" ry="45" fill="{col}" stroke="rgba(0,0,0,.25)" stroke-width="3"/><ellipse cx="60" cy="0" rx="7" ry="14" fill="{PAPER}"/><path d="M-80,-45 L-120,60 H40 L60,45" fill="{col}" opacity=".85"/>'
+def map_pin(col=RED): return f'<path d="M0,40 C-30,0 -36,-14 -36,-30 A36,36 0 0 1 36,-30 C36,-14 30,0 0,40z" fill="{col}"/><circle cx="0" cy="-30" r="12" fill="#fff"/>'
+
+def save(path, svg):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, "w").write(svg)
