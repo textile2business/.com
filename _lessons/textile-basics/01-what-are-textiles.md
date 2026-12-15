@@ -2,7 +2,7 @@
 title: "What are textiles? From fibre to finished garment"
 course: textile-basics
 lesson: 1
-youtube: ""
+youtube: "https://youtu.be/MZxB1Kcao6o"
 duration: "6 min"
 image: /assets/learn/textile-basics/01-fibre-to-garment.jpg
 image_alt: "Fibre, yarn, fabric and garment shown as four steps"
