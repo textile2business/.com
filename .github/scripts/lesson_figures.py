@@ -9,7 +9,7 @@ Use from another script:
 All pictures are our own drawings (no photos from other websites).
 Building blocks below: step(), arrow(), label(), and icons cotton(), cone(), woven(), knit(),
 nonwoven(), tshirt(), shirt(), factory(), ship(), sheep(), cocoon(), flax(), drop(), beaker(),
-needle(), scissors(), box(), magnifier(), tag(), roll(), map_pin(). Add new icons here when needed.
+needle(), scissors(), box(), magnifier(), tag(), roll(), map_pin(), tree(), barrel(), spinneret(). Add new icons here when needed.
 """
 import math, os
 DENIM="#1f4e8c"; SKY="#1ea0e6"; GREEN="#0a7a4a"; CREAM="#fdfcf9"; PAPER="#f4f0e6"; INK="#1b1d22"
@@ -108,6 +108,12 @@ def magnifier(): return f'<circle cx="-15" cy="-15" r="50" fill="#e6f3fb" stroke
 def tag(t="100% COTTON"): return f'<path d="M-80,-40 H50 L80,0 L50,40 H-80z" fill="#fff" stroke="{INK}" stroke-width="4"/><circle cx="52" cy="0" r="7" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>' + label(-15, 8, t, 20, 800)
 def roll(col=DENIM): return f'<rect x="-80" y="-45" width="140" height="90" fill="{col}"/><ellipse cx="60" cy="0" rx="22" ry="45" fill="{col}" stroke="rgba(0,0,0,.25)" stroke-width="3"/><ellipse cx="60" cy="0" rx="7" ry="14" fill="{PAPER}"/><path d="M-80,-45 L-120,60 H40 L60,45" fill="{col}" opacity=".85"/>'
 def map_pin(col=RED): return f'<path d="M0,40 C-30,0 -36,-14 -36,-30 A36,36 0 0 1 36,-30 C36,-14 30,0 0,40z" fill="{col}"/><circle cx="0" cy="-30" r="12" fill="#fff"/>'
+def tree(): return f'<rect x="-12" y="10" width="24" height="70" fill="{BROWN}"/><circle cx="0" cy="-30" r="55" fill="{GREEN}"/><circle cx="-38" cy="5" r="34" fill="{GREEN}"/><circle cx="38" cy="5" r="34" fill="{GREEN}"/>'
+def barrel(col=INK): return f'<rect x="-50" y="-70" width="100" height="140" rx="10" fill="{col}"/>' + "".join(f'<rect x="-54" y="{y}" width="108" height="10" rx="4" fill="{GREY}"/>' for y in (-45, 0, 45)) + f'<path d="M0,-25 C18,0 22,10 22,18 A22,22 0 0 1 -22,18 C-22,10 -18,0 0,-25z" fill="{GOLD}"/>'
+def spinneret(col=SKY):
+    holes = "".join(f'<circle cx="{x}" cy="0" r="5" fill="{INK}"/>' for x in range(-40, 41, 20))
+    lines = "".join(f'<line x1="{x}" y1="8" x2="{x*0.6:.0f}" y2="85" stroke="{col}" stroke-width="3"/>' for x in range(-40, 41, 20))
+    return f'<path d="M-55,-70 H55 V-20 L65,-8 H-65 L-55,-20z" fill="{GREY}"/><rect x="-65" y="-8" width="130" height="16" fill="#cfd3da"/>{holes}{lines}'
 
 def save(path, svg):
     os.makedirs(os.path.dirname(path), exist_ok=True)
