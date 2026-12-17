@@ -9,7 +9,8 @@ Use from another script:
 All pictures are our own drawings (no photos from other websites).
 Building blocks below: step(), arrow(), label(), and icons cotton(), cone(), woven(), knit(),
 nonwoven(), tshirt(), shirt(), factory(), ship(), sheep(), cocoon(), flax(), drop(), beaker(),
-needle(), scissors(), box(), magnifier(), tag(), roll(), map_pin(), tree(), barrel(), spinneret(). Add new icons here when needed.
+needle(), scissors(), box(), magnifier(), tag(), roll(), map_pin(), tree(), barrel(), spinneret(),
+bale(), gin(), seed(), bottle(), cow(), fibre(). Add new icons here when needed.
 """
 import math, os
 DENIM="#1f4e8c"; SKY="#1ea0e6"; GREEN="#0a7a4a"; CREAM="#fdfcf9"; PAPER="#f4f0e6"; INK="#1b1d22"
@@ -114,6 +115,28 @@ def spinneret(col=SKY):
     holes = "".join(f'<circle cx="{x}" cy="0" r="5" fill="{INK}"/>' for x in range(-40, 41, 20))
     lines = "".join(f'<line x1="{x}" y1="8" x2="{x*0.6:.0f}" y2="85" stroke="{col}" stroke-width="3"/>' for x in range(-40, 41, 20))
     return f'<path d="M-55,-70 H55 V-20 L65,-8 H-65 L-55,-20z" fill="{GREY}"/><rect x="-65" y="-8" width="130" height="16" fill="#cfd3da"/>{holes}{lines}'
+
+def bale():
+    straps = "".join(f'<rect x="{x}" y="-58" width="8" height="116" fill="{BROWN}"/>' for x in (-50, -14, 22))
+    return (f'<rect x="-80" y="-55" width="160" height="110" rx="10" fill="#f6f1e4" stroke="{TAN}" stroke-width="4"/>{straps}'
+            + "".join(f'<path d="M{x},{y} q8,-6 16,0" stroke="#e1d9c6" stroke-width="3" fill="none"/>' for x, y in [(-70,-30),(-30,10),(40,-25),(50,30),(-65,35)]))
+def gin(col=DENIM):
+    saws = "".join(f'<circle cx="{x}" cy="5" r="18" fill="{GREY}" stroke="{INK}" stroke-width="3"/>' for x in (-40, 0, 40))
+    return (f'<rect x="-80" y="-60" width="160" height="120" rx="12" fill="{col}"/><path d="M-30,-60 L-10,-90 H10 L30,-60z" fill="{col}"/>'
+            f'<rect x="-64" y="-20" width="128" height="50" rx="8" fill="#e8edf5"/>{saws}'
+            f'<rect x="-60" y="40" width="120" height="10" rx="4" fill="{GOLD}"/>')
+def seed(col=BROWN): return f'<ellipse cx="0" cy="0" rx="22" ry="34" fill="{col}"/><ellipse cx="-6" cy="-10" rx="6" ry="12" fill="rgba(255,255,255,.25)"/>'
+def bottle(col=GOLD):
+    return (f'<rect x="-14" y="-80" width="28" height="22" rx="4" fill="{INK}"/><path d="M-14,-58 H14 L34,-24 V70 H-34 V-24z" fill="{col}"/>'
+            f'<rect x="-26" y="0" width="52" height="40" rx="4" fill="#fff"/>' + label(0, 27, "OIL", 18, 800))
+def cow():
+    return (f'<ellipse cx="0" cy="0" rx="80" ry="44" fill="#fff" stroke="{INK}" stroke-width="4"/><circle cx="-20" cy="-10" r="16" fill="{INK}"/><circle cx="30" cy="12" r="12" fill="{INK}"/>'
+            + "".join(f'<rect x="{x}" y="36" width="14" height="40" fill="{INK}"/>' for x in (-60, -30, 20, 48)) +
+            f'<ellipse cx="96" cy="-24" rx="28" ry="24" fill="#fff" stroke="{INK}" stroke-width="4"/><ellipse cx="112" cy="-14" rx="12" ry="9" fill="#f3b8b0"/>')
+def fibre(length, col=INK, y=0, w=4):
+    """A wavy fibre of the given length in px, starting at x=0."""
+    pts = " ".join(f"{x:.0f},{y + 6*math.sin(x/9):.1f}" for x in range(0, int(length)+1, 3))
+    return f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>'
 
 def save(path, svg):
     os.makedirs(os.path.dirname(path), exist_ok=True)
