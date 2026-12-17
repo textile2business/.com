@@ -7,6 +7,7 @@ summary: "India and the EU sign their free trade deal, opening duty-free access 
 hero_topics: [agreement, trade-tariffs, trade-data]
 hero: /assets/news/headers/2026-12-17-top-10-textile-news-17-december-2026.jpg
 hero_alt: "Textile2Business header for Top 10 textile and garment news: 17 December 2026"
+image: /assets/social/2026-12-17-top-10-textile-news-17-december-2026.jpg
 ---
 Here are the ten stories we think matter most to textile and garment businesses today. Each one is a short summary in our own words, with a link to the original report so you can read more.
 
