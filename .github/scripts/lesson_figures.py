@@ -10,7 +10,7 @@ All pictures are our own drawings (no photos from other websites).
 Building blocks below: step(), arrow(), label(), and icons cotton(), cone(), woven(), knit(),
 nonwoven(), tshirt(), shirt(), factory(), ship(), sheep(), cocoon(), flax(), drop(), beaker(),
 needle(), scissors(), box(), magnifier(), tag(), roll(), map_pin(), tree(), barrel(), spinneret(),
-bale(), gin(), seed(), bottle(), cow(), fibre(). Add new icons here when needed.
+bale(), gin(), seed(), bottle(), cow(), fibre(), jute(), hank(), stem_section(). Add new icons here when needed.
 """
 import math, os
 DENIM="#1f4e8c"; SKY="#1ea0e6"; GREEN="#0a7a4a"; CREAM="#fdfcf9"; PAPER="#f4f0e6"; INK="#1b1d22"
@@ -137,6 +137,25 @@ def fibre(length, col=INK, y=0, w=4):
     """A wavy fibre of the given length in px, starting at x=0."""
     pts = " ".join(f"{x:.0f},{y + 6*math.sin(x/9):.1f}" for x in range(0, int(length)+1, 3))
     return f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>'
+
+def jute(col=GREEN):
+    """Tall jute stalks with long leaves."""
+    s = ""
+    for x in (-36, 0, 36):
+        s += f'<path d="M{x},80 V-80" stroke="{col}" stroke-width="7" stroke-linecap="round"/>'
+        for k, y in enumerate((-60, -25, 10)):
+            d = -1 if (k + x//36) % 2 else 1
+            s += f'<path d="M{x},{y} q{18*d},-20 {34*d},-6 q{-14*d},16 {-34*d},6z" fill="#5e9a4a"/>'
+    return s
+def hank(col=GOLD):
+    """A twisted bundle (hank) of long fibre, e.g. jute or flax."""
+    s = f'<path d="M-20,-75 C-30,-20 -10,20 -22,75 H22 C10,20 30,-20 20,-75z" fill="{col}"/>'
+    s += "".join(f'<path d="M{x},-72 C{x-8},-20 {x+6},20 {x-4},72" stroke="rgba(0,0,0,.18)" stroke-width="2" fill="none"/>' for x in (-10, 0, 10))
+    return s + f'<rect x="-26" y="-12" width="52" height="12" rx="4" fill="{BROWN}"/>'
+def stem_section(col=GREEN):
+    """Cross-section of a bast plant stem: outer skin, ring of fibre bundles, woody core."""
+    s = f'<circle r="80" fill="#cfe3c0" stroke="{col}" stroke-width="8"/><circle r="50" fill="#e9dcc0" stroke="{BROWN}" stroke-width="3"/><circle r="14" fill="{PAPER}"/>'
+    return s + "".join(f'<circle cx="{66*math.cos(a*math.pi/8):.1f}" cy="{66*math.sin(a*math.pi/8):.1f}" r="8" fill="{GOLD}"/>' for a in range(16))
 
 def save(path, svg):
     os.makedirs(os.path.dirname(path), exist_ok=True)
