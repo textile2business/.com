@@ -7,6 +7,7 @@ summary: "Prices for Bangladeshi garments in the EU fall nearly 6% in ten months
 hero_topics: [market-prices, factory-safety, garment-factory]
 hero: /assets/news/headers/2026-12-18-top-10-textile-news-18-december-2026.jpg
 hero_alt: "Textile2Business header for Top 10 textile and garment news: 18 December 2026"
+image: /assets/social/2026-12-18-top-10-textile-news-18-december-2026.jpg
 ---
 Here are the ten stories we think matter most to textile and garment businesses today. Each one is a short summary in our own words, with a link to the original report so you can read more.
 
