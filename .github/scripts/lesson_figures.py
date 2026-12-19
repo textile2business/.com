@@ -10,7 +10,7 @@ All pictures are our own drawings (no photos from other websites).
 Building blocks below: step(), arrow(), label(), and icons cotton(), cone(), woven(), knit(),
 nonwoven(), tshirt(), shirt(), factory(), ship(), sheep(), cocoon(), flax(), drop(), beaker(),
 needle(), scissors(), box(), magnifier(), tag(), roll(), map_pin(), tree(), barrel(), spinneret(),
-bale(), gin(), seed(), bottle(), cow(), fibre(), jute(), hank(), stem_section(). Add new icons here when needed.
+bale(), gin(), seed(), bottle(), cow(), fibre(), jute(), hank(), stem_section(), chips(), rollers(). Add new icons here when needed.
 """
 import math, os
 DENIM="#1f4e8c"; SKY="#1ea0e6"; GREEN="#0a7a4a"; CREAM="#fdfcf9"; PAPER="#f4f0e6"; INK="#1b1d22"
@@ -156,6 +156,17 @@ def stem_section(col=GREEN):
     """Cross-section of a bast plant stem: outer skin, ring of fibre bundles, woody core."""
     s = f'<circle r="80" fill="#cfe3c0" stroke="{col}" stroke-width="8"/><circle r="50" fill="#e9dcc0" stroke="{BROWN}" stroke-width="3"/><circle r="14" fill="{PAPER}"/>'
     return s + "".join(f'<circle cx="{66*math.cos(a*math.pi/8):.1f}" cy="{66*math.sin(a*math.pi/8):.1f}" r="8" fill="{GOLD}"/>' for a in range(16))
+
+def chips(col="#e9eef5"):
+    """A small heap of polymer chips (pellets), the raw form of polyester or nylon before melting."""
+    pos = [(-48,40),(-24,40),(0,40),(24,40),(48,40),(-36,18),(-12,18),(12,18),(36,18),(-24,-4),(0,-4),(24,-4),(-12,-26),(12,-26),(0,-48)]
+    return "".join(f'<rect x="{x-11}" y="{y-9}" width="22" height="18" rx="6" fill="{col}" stroke="{GREY}" stroke-width="3"/>' for x, y in pos)
+def rollers(col=SKY):
+    """Two pairs of rollers stretching (drawing) a filament: the second pair turns faster."""
+    s = f'<line x1="-90" y1="0" x2="90" y2="0" stroke="{col}" stroke-width="4"/>'
+    for x, r in ((-50, 26), (50, 26)):
+        s += f'<circle cx="{x}" cy="{-r}" r="{r}" fill="{GREY}" stroke="{INK}" stroke-width="3"/><circle cx="{x}" cy="{r}" r="{r}" fill="{GREY}" stroke="{INK}" stroke-width="3"/>'
+    return s
 
 def save(path, svg):
     os.makedirs(os.path.dirname(path), exist_ok=True)
