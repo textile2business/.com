@@ -10,7 +10,7 @@ All pictures are our own drawings (no photos from other websites).
 Building blocks below: step(), arrow(), label(), and icons cotton(), cone(), woven(), knit(),
 nonwoven(), tshirt(), shirt(), factory(), ship(), sheep(), cocoon(), flax(), drop(), beaker(),
 needle(), scissors(), box(), magnifier(), tag(), roll(), map_pin(), tree(), barrel(), spinneret(),
-bale(), gin(), seed(), bottle(), cow(), fibre(), jute(), hank(), stem_section(), chips(), rollers(). Add new icons here when needed.
+bale(), gin(), seed(), bottle(), cow(), fibre(), jute(), hank(), stem_section(), chips(), rollers(), pulp(), bath(). Add new icons here when needed.
 """
 import math, os
 DENIM="#1f4e8c"; SKY="#1ea0e6"; GREEN="#0a7a4a"; CREAM="#fdfcf9"; PAPER="#f4f0e6"; INK="#1b1d22"
@@ -167,6 +167,17 @@ def rollers(col=SKY):
     for x, r in ((-50, 26), (50, 26)):
         s += f'<circle cx="{x}" cy="{-r}" r="{r}" fill="{GREY}" stroke="{INK}" stroke-width="3"/><circle cx="{x}" cy="{r}" r="{r}" fill="{GREY}" stroke="{INK}" stroke-width="3"/>'
     return s
+
+def pulp(col="#fbf8f0"):
+    """A stack of dissolving pulp sheets (purified wood cellulose), the raw material of viscose and lyocell."""
+    s = "".join(f'<rect x="{-70+k*4}" y="{30-k*18}" width="140" height="22" rx="3" fill="{col}" stroke="{TAN}" stroke-width="3"/>' for k in range(5))
+    return s + f'<rect x="-6" y="-62" width="12" height="112" fill="{BROWN}" opacity=".5"/>'
+def bath(col=SKY, label_text=""):
+    """A spinning bath: a tank of liquid with filaments coming out of a spinneret into it."""
+    s = f'<path d="M-80,-20 V60 H80 V-20" fill="none" stroke="{INK}" stroke-width="5"/><rect x="-77" y="0" width="154" height="57" fill="{col}" opacity=".45"/>'
+    s += "".join(f'<line x1="{x}" y1="-60" x2="{x}" y2="45" stroke="#fff" stroke-width="4"/><line x1="{x}" y1="-60" x2="{x}" y2="45" stroke="{INK}" stroke-width="1.5"/>' for x in (-20, 0, 20))
+    s += f'<rect x="-36" y="-80" width="72" height="20" rx="4" fill="{GREY}"/>'
+    return s + (label(0, 40, label_text, 18, 800) if label_text else "")
 
 def save(path, svg):
     os.makedirs(os.path.dirname(path), exist_ok=True)
