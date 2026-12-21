@@ -7,6 +7,7 @@ summary: "Bangladesh stays the EU's biggest denim supplier, labour leaders deman
 hero_topics: [denim, workers, trade-tariffs]
 hero: /assets/news/headers/2026-12-21-top-10-textile-news-21-december-2026.jpg
 hero_alt: "Textile2Business header for Top 10 textile and garment news: 21 December 2026"
+image: /assets/social/2026-12-21-top-10-textile-news-21-december-2026.jpg
 ---
 Here are the ten stories we think matter most to textile and garment businesses today. Each one is a short summary in our own words, with a link to the original report so you can read more.
 
