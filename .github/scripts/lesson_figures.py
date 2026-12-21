@@ -179,6 +179,30 @@ def bath(col=SKY, label_text=""):
     s += f'<rect x="-36" y="-80" width="72" height="20" rx="4" fill="{GREY}"/>'
     return s + (label(0, 40, label_text, 18, 800) if label_text else "")
 
+def card_drum(col=DENIM):
+    """A carding machine: a big wire-covered drum with a web of fibre coming off as a sliver."""
+    teeth = "".join(f'<line x1="{60*math.cos(a*math.pi/12):.1f}" y1="{60*math.sin(a*math.pi/12):.1f}" x2="{70*math.cos(a*math.pi/12):.1f}" y2="{70*math.sin(a*math.pi/12):.1f}" stroke="{INK}" stroke-width="3"/>' for a in range(24))
+    return (f'<circle r="60" fill="{col}"/>{teeth}<circle r="16" fill="{GREY}" stroke="{INK}" stroke-width="3"/>'
+            f'<path d="M60,30 C80,40 90,55 95,75" stroke="#fff" stroke-width="12" fill="none"/><path d="M60,30 C80,40 90,55 95,75" stroke="{TAN}" stroke-width="2" fill="none"/>')
+def sliver_can(col=SKY):
+    """A sliver can: a tall can with a soft rope of fibre (sliver) coiled on top."""
+    coils = "".join(f'<ellipse cx="0" cy="{-44+k*7}" rx="44" ry="10" fill="#fff" stroke="{TAN}" stroke-width="3"/>' for k in range(3))
+    return f'<rect x="-50" y="-40" width="100" height="120" rx="8" fill="{col}"/><rect x="-50" y="-40" width="100" height="12" fill="rgba(0,0,0,.2)"/>{coils}'
+def bobbin(col=GOLD):
+    """A ring-spinning bobbin: a tall tube with yarn wound around its middle."""
+    wraps = "".join(f'<line x1="-26" y1="{y}" x2="26" y2="{y-6}" stroke="rgba(0,0,0,.18)" stroke-width="2"/>' for y in range(-40, 50, 9))
+    return (f'<rect x="-8" y="-85" width="16" height="170" rx="6" fill="{TAN}"/><path d="M-18,-50 H18 L28,-30 V50 L18,62 H-18 L-28,50 V-30z" fill="{col}"/>{wraps}')
+def twisted(direction="Z", col=DENIM, h=150):
+    """A short length of yarn showing S or Z twist (slant of the fibres matches the middle of the letter)."""
+    d = 1 if direction == "Z" else -1
+    s = f'<rect x="-22" y="{-h/2}" width="44" height="{h}" rx="20" fill="{col}"/>'
+    s += "".join(f'<line x1="{-20*d}" y1="{y+14}" x2="{20*d}" y2="{y-14}" stroke="#fff" stroke-width="4" stroke-linecap="round"/>' for y in range(int(-h/2)+22, int(h/2)-10, 18))
+    return s
+
+def ply(c1=GREEN, c2=GOLD, h=150):
+    """A 2-ply yarn: two strands twisted round each other, drawn as a rope of alternating slanted segments."""
+    return "".join(f'<ellipse cx="0" cy="{y}" rx="26" ry="11" fill="{(c1, c2)[k % 2]}" stroke="#fff" stroke-width="2" transform="rotate(35 0 {y})"/>' for k, y in enumerate(range(int(-h/2)+12, int(h/2)-8, 15)))
+
 def save(path, svg):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w").write(svg)
