@@ -10,7 +10,8 @@ All pictures are our own drawings (no photos from other websites).
 Building blocks below: step(), arrow(), label(), and icons cotton(), cone(), woven(), knit(),
 nonwoven(), tshirt(), shirt(), factory(), ship(), sheep(), cocoon(), flax(), drop(), beaker(),
 needle(), scissors(), box(), magnifier(), tag(), roll(), map_pin(), tree(), barrel(), spinneret(),
-bale(), gin(), seed(), bottle(), cow(), fibre(), jute(), hank(), stem_section(), chips(), rollers(), pulp(), bath(). Add new icons here when needed.
+bale(), gin(), seed(), bottle(), cow(), fibre(), jute(), hank(), stem_section(), chips(), rollers(), pulp(), bath(),
+card_drum(), sliver_can(), bobbin(), twisted(), ply(), strand(), yarn_type(). Add new icons here when needed.
 """
 import math, os
 DENIM="#1f4e8c"; SKY="#1ea0e6"; GREEN="#0a7a4a"; CREAM="#fdfcf9"; PAPER="#f4f0e6"; INK="#1b1d22"
@@ -202,6 +203,32 @@ def twisted(direction="Z", col=DENIM, h=150):
 def ply(c1=GREEN, c2=GOLD, h=150):
     """A 2-ply yarn: two strands twisted round each other, drawn as a rope of alternating slanted segments."""
     return "".join(f'<ellipse cx="0" cy="{y}" rx="26" ry="11" fill="{(c1, c2)[k % 2]}" stroke="#fff" stroke-width="2" transform="rotate(35 0 {y})"/>' for k, y in enumerate(range(int(-h/2)+12, int(h/2)-8, 15)))
+
+def strand(w=24, col=DENIM, h=200):
+    """A straight upright yarn of thickness w with Z-twist lines: use different w to compare yarn counts."""
+    s = f'<rect x="{-w/2:.1f}" y="{-h/2}" width="{w:.1f}" height="{h}" rx="{w/3:.1f}" fill="{col}"/>'
+    return s + "".join(f'<line x1="{-w/2+1:.1f}" y1="{y+w*0.35:.1f}" x2="{w/2-1:.1f}" y2="{y-w*0.35:.1f}" stroke="#fff" stroke-width="2.5" opacity=".8"/>' for y in range(int(-h/2)+16, int(h/2)-8, 14))
+def yarn_type(kind, col=DENIM, c2=GOLD, n=300):
+    """A horizontal length of yarn, n px long: spun, filament, textured, core, slub or melange."""
+    o = -n/2
+    if kind == "filament":
+        return "".join(f'<line x1="{o}" y1="{y}" x2="{-o}" y2="{y}" stroke="{col}" stroke-width="4"/>' for y in range(-15, 16, 6))
+    if kind == "textured":
+        return "".join('<polyline points="' + " ".join(f"{o+x:.0f},{k*8 + 10*math.sin(x/8 + k*1.7):.1f}" for x in range(0, n+1, 2)) + f'" fill="none" stroke="{col}" stroke-width="3"/>' for k in range(-2, 3))
+    if kind == "slub":
+        half = lambda x: 9 + 15*sum(math.exp(-((x-c)/22)**2) for c in (n*0.22, n*0.56, n*0.85))
+        up = [f"{o+x:.0f},{-half(x):.1f}" for x in range(0, n+1, 4)]; dn = [f"{o+x:.0f},{half(x):.1f}" for x in range(n, -1, -4)]
+        return (f'<polygon points="{" ".join(up+dn)}" fill="{col}"/>'
+                + "".join(f'<line x1="{o+x-4}" y1="{half(x)*0.8:.1f}" x2="{o+x+4}" y2="{-half(x)*0.8:.1f}" stroke="#fff" stroke-width="2.5" opacity=".7"/>' for x in range(10, n-4, 14)))
+    if kind == "core":
+        wrap = "".join(f'<line x1="{o+x}" y1="17" x2="{o+x+12}" y2="-17" stroke="#fff" stroke-width="2.5" opacity=".8"/>' for x in range(4, int(n*0.68)-14, 14))
+        return (f'<rect x="{o}" y="-5" width="{n}" height="10" rx="4" fill="{c2}"/><rect x="{o}" y="-19" width="{n*0.68:.0f}" height="38" rx="8" fill="{col}"/>{wrap}')
+    body = f'<rect x="{o}" y="-17" width="{n}" height="34" rx="12" fill="{col}"/>'
+    if kind == "melange":
+        cs = ["#fff", INK, GREY, "#e8edf5"]
+        return body + "".join(f'<line x1="{o+x}" y1="{12-(x*7)%9}" x2="{o+x+14}" y2="{-12+(x*5)%8}" stroke="{cs[(x//7)%4]}" stroke-width="3" stroke-linecap="round"/>' for x in range(8, n-18, 7))
+    hairs = "".join(f'<path d="M{o+x},{-16*d} q8,{-10*d} {14},{-9*d}" fill="none" stroke="{col}" stroke-width="2"/>' for k, x in enumerate(range(12, n-20, 17)) for d in ((1, -1)[k % 2],))
+    return body + hairs + "".join(f'<line x1="{o+x}" y1="13" x2="{o+x+12}" y2="-13" stroke="#fff" stroke-width="2.5" opacity=".8"/>' for x in range(8, n-16, 16))
 
 def save(path, svg):
     os.makedirs(os.path.dirname(path), exist_ok=True)
