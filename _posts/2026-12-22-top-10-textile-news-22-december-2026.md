@@ -7,6 +7,7 @@ summary: "At least 25 Bangladeshi banks limit digital services over a cyber thre
 hero_topics: [finance-banking, eu-policy, uk-market]
 hero: /assets/news/headers/2026-12-22-top-10-textile-news-22-december-2026.jpg
 hero_alt: "Textile2Business header for Top 10 textile and garment news: 22 December 2026"
+image: /assets/social/2026-12-22-top-10-textile-news-22-december-2026.jpg
 ---
 Here are the ten stories we think matter most to textile and garment businesses today. Each one is a short summary in our own words, with a link to the original report so you can read more.
 
