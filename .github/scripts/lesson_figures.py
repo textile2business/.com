@@ -11,7 +11,8 @@ Building blocks below: step(), arrow(), label(), and icons cotton(), cone(), wov
 nonwoven(), tshirt(), shirt(), factory(), ship(), sheep(), cocoon(), flax(), drop(), beaker(),
 needle(), scissors(), box(), magnifier(), tag(), roll(), map_pin(), tree(), barrel(), spinneret(),
 bale(), gin(), seed(), bottle(), cow(), fibre(), jute(), hank(), stem_section(), chips(), rollers(), pulp(), bath(),
-card_drum(), sliver_can(), bobbin(), twisted(), ply(), strand(), yarn_type(). Add new icons here when needed.
+card_drum(), sliver_can(), bobbin(), twisted(), ply(), strand(), yarn_type(),
+beam(), harness(), reed(), shuttle(), plain_weave(). Add new icons here when needed.
 """
 import math, os
 DENIM="#1f4e8c"; SKY="#1ea0e6"; GREEN="#0a7a4a"; CREAM="#fdfcf9"; PAPER="#f4f0e6"; INK="#1b1d22"
@@ -229,6 +230,35 @@ def yarn_type(kind, col=DENIM, c2=GOLD, n=300):
         return body + "".join(f'<line x1="{o+x}" y1="{12-(x*7)%9}" x2="{o+x+14}" y2="{-12+(x*5)%8}" stroke="{cs[(x//7)%4]}" stroke-width="3" stroke-linecap="round"/>' for x in range(8, n-18, 7))
     hairs = "".join(f'<path d="M{o+x},{-16*d} q8,{-10*d} {14},{-9*d}" fill="none" stroke="{col}" stroke-width="2"/>' for k, x in enumerate(range(12, n-20, 17)) for d in ((1, -1)[k % 2],))
     return body + hairs + "".join(f'<line x1="{o+x}" y1="13" x2="{o+x+12}" y2="-13" stroke="#fff" stroke-width="2.5" opacity=".8"/>' for x in range(8, n-16, 16))
+
+def beam(col=DENIM, r=60, core=GREY):
+    """A warp beam or cloth roll seen from the side (end-on): rings of yarn or fabric on a core."""
+    rings = "".join(f'<circle r="{k}" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2.5"/>' for k in range(24, int(r)-4, 9))
+    return f'<circle r="{r}" fill="{col}"/>{rings}<circle r="14" fill="{core}" stroke="{INK}" stroke-width="3"/>'
+def harness(eye_y=0, col=GREEN, top=-120, bottom=120):
+    """A harness frame with a heddle seen from the side; the warp passes through the eye at eye_y."""
+    return (f'<line x1="0" y1="{eye_y+top}" x2="0" y2="{eye_y+bottom}" stroke="{col}" stroke-width="6"/>'
+            f'<rect x="-13" y="{eye_y+top-9}" width="26" height="18" rx="4" fill="{col}"/><rect x="-13" y="{eye_y+bottom-9}" width="26" height="18" rx="4" fill="{col}"/>'
+            f'<ellipse cx="0" cy="{eye_y}" rx="8" ry="13" fill="#fff" stroke="{col}" stroke-width="5"/>')
+def reed(h=180, col=RED):
+    """The reed (beating comb) seen from the side."""
+    return f'<rect x="-6" y="{-h/2}" width="12" height="{h}" rx="4" fill="{col}"/><rect x="-14" y="{h/2-6}" width="28" height="20" rx="5" fill="{BROWN}"/>'
+def shuttle(col=BROWN):
+    """A weaving shuttle with a pirn of weft yarn inside, about 160 px long."""
+    return (f'<path d="M-80,0 Q-50,-26 0,-26 Q50,-26 80,0 Q50,26 0,26 Q-50,26 -80,0z" fill="{col}"/><rect x="-42" y="-13" width="84" height="26" rx="12" fill="{PAPER}"/>'
+            f'<rect x="-34" y="-8" width="62" height="16" rx="7" fill="{GOLD}"/>')
+def plain_weave(ends=8, picks=6, gap=50, w=26, warp=DENIM, weft=GOLD, selvedge=True):
+    """Plain weave close-up from (0,0): upright warp ends, crosswise weft picks, weft turning back at the edges."""
+    W, H = (ends-1)*gap, (picks-1)*gap; s = ""
+    if selvedge:
+        for j in range(picks-1):
+            x, d = (W+gap*.55, 1) if j % 2 == 0 else (-gap*.55, 0)
+            s += f'<path d="M{x},{j*gap} A{gap/2},{gap/2} 0 0 {d} {x},{(j+1)*gap}" fill="none" stroke="{weft}" stroke-width="{w}"/>'
+    s += "".join(f'<rect x="{i*gap-w/2}" y="{-gap*.9}" width="{w}" height="{H+gap*1.8}" rx="5" fill="{warp}"/>' for i in range(ends))
+    for j in range(picks):
+        s += f'<rect x="{-gap*.55-1}" y="{j*gap-w/2}" width="{W+gap*1.1+2}" height="{w}" fill="{weft}"/>'
+        s += "".join(f'<rect x="{i*gap-w/2}" y="{j*gap-w/2-5}" width="{w}" height="{w+10}" fill="{warp}"/><path d="M{i*gap-w/2},{j*gap-w/2-5} v{w+10} M{i*gap+w/2},{j*gap-w/2-5} v{w+10}" stroke="{PAPER}" stroke-width="3"/>' for i in range(ends) if (i+j) % 2 == 0)
+    return s
 
 def save(path, svg):
     os.makedirs(os.path.dirname(path), exist_ok=True)
