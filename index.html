@@ -39,7 +39,7 @@ title: Home
       <h3>Sections</h3>
       <ul class="catlist">
         {% for c in site.nav_categories %}{% assign n = site.posts | where: "category", c | size %}
-        <li><a href="{{ '/categories/' | relative_url }}#{{ c | slugify }}">{{ c }}</a><span>{{ n }}</span></li>
+        <li><a href="{% if c == "Sustainability" %}{{ '/sustainability/' | relative_url }}{% else %}{{ '/categories/' | relative_url }}#{{ c | slugify }}{% endif %}">{{ c }}</a><span>{{ n }}</span></li>
         {% endfor %}
       </ul>
     </div>

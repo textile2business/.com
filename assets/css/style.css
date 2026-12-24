@@ -160,3 +160,11 @@ main{min-height:50vh}
 .lesson-fig img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line);background:var(--paper)}
 .lesson-fig figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center}
 .lesson-hero{margin-top:18px}
+/* Sustainability section */
+.sustain-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:center;margin:22px 0 10px}
+.sustain-top .lesson-fig{margin:0}
+.sustain-top h2{font-size:clamp(24px,3vw,32px);margin:0 0 10px}
+.sustain-top p{margin:0 0 16px;color:#3a3e48}
+.sustain-lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:36px}
+.sustain-lessons .num{background:#0a7a4a}
+@media(max-width:800px){.sustain-top{grid-template-columns:1fr}}

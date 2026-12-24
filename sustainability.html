@@ -1,0 +1,45 @@
+---
+layout: default
+title: Sustainability
+permalink: /sustainability/
+description: Textile and business sustainability from Textile2Business. A free 8-lesson course, plus plain-language guides on certifications, chemicals, recycling and new EU and UK rules.
+image: /assets/learn/textile-business-sustainability/01-three-pillars.jpg
+# Articles from other sections to list here too (file name without the date)
+also_show: [eu-digital-product-passport-textiles]
+---
+{% assign course = site.courses | where: "slug", "textile-business-sustainability" | first %}
+{% assign ls = site.lessons | where: "course", "textile-business-sustainability" | sort: "lesson" %}
+<section class="wrap learn sustain">
+  <div class="learn-hero">
+    <span class="kicker">Sustainability</span>
+    <h1>Textile and business sustainability</h1>
+    <p class="intro">How to run a cleaner, fairer and stronger textile business. Take the free course, then keep up with the guides and new rules below.</p>
+  </div>
+  <div class="sustain-top">
+    <figure class="lesson-fig"><img src="{{ '/assets/learn/textile-business-sustainability/01-three-pillars.svg' | relative_url }}" alt="The three pillars of sustainability: environment, people and business" width="1200" height="675"></figure>
+    <div>
+      <span class="kicker">Free course · {{ ls.size }} lessons</span>
+      <h2>{{ course.title }}</h2>
+      <p>{{ course.description }}</p>
+      <a class="btn" href="{{ course.url | relative_url }}">Start the course</a>
+    </div>
+  </div>
+
+  <h3 class="rule">Course lessons</h3>
+  <ol class="lesson-list sustain-lessons">
+    {% for l in ls %}<li><a href="{{ l.url | relative_url }}"><span class="num">{{ l.lesson }}</span><span class="lt">{{ l.title }}</span>{% if l.duration %}<span class="dur">{{ l.duration }}</span>{% endif %}</a></li>{% endfor %}
+  </ol>
+
+  <h3 class="rule">Sustainability articles</h3>
+  <div class="cards">
+    {% for p in site.posts %}{% if p.category == "Sustainability" or page.also_show contains p.slug %}
+    <a class="card" href="{{ p.url | relative_url }}">
+      <div class="art sm art-{{ p.category | slugify }}"{% if p.hero %} style="background:url({{ p.hero | relative_url }}) center/cover"{% endif %}></div>
+      <span class="kicker">{{ p.category }}</span>
+      <h4>{{ p.title }}</h4>
+      <p>{{ p.summary | default: p.excerpt | strip_html | truncate: 140 }}</p>
+      <p class="meta">{{ p.date | date: "%-d %b %Y" }}</p>
+    </a>
+    {% endif %}{% endfor %}
+  </div>
+</section>

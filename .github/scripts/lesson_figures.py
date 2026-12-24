@@ -13,7 +13,9 @@ needle(), scissors(), box(), magnifier(), tag(), roll(), map_pin(), tree(), barr
 bale(), gin(), seed(), bottle(), cow(), fibre(), jute(), hank(), stem_section(), chips(), rollers(), pulp(), bath(),
 card_drum(), sliver_can(), bobbin(), twisted(), ply(), strand(), yarn_type(),
 beam(), harness(), reed(), shuttle(), plain_weave(),
-weave(), float_line(). Add new icons here when needed.
+weave(), float_line().
+Layouts: wrap_label(), icon_cards(), table(), bars(). More icons: worker(), sun(), bulb(), coin(), recycle(), paper().
+Add new icons here when needed.
 """
 import math, os
 DENIM="#1f4e8c"; SKY="#1ea0e6"; GREEN="#0a7a4a"; CREAM="#fdfcf9"; PAPER="#f4f0e6"; INK="#1b1d22"
@@ -290,6 +292,62 @@ def float_line(over, under=1, n=12, gap=50, amp=24, col=DENIM, weft=GOLD, r=12):
     d += f" L{(n-.5)*gap:.0f},{side[-1]*amp}"
     dots = "".join(f'<circle cx="{k*gap}" cy="0" r="{r}" fill="{weft}" stroke="{INK}" stroke-width="2.5"/>' for k in range(n))
     return dots + f'<path d="{d}" fill="none" stroke="{col}" stroke-width="9" stroke-linecap="round"/>'
+
+# ---- ready-made layouts ----
+def wrap_label(x, y, t, width, size=18, weight=600, fill=INK, anchor="middle", lh=1.32):
+    """Text broken into lines that fit width (px); y is the baseline of the first line."""
+    limit = width/(size*(0.56 if weight >= 700 else 0.53)); lines = [""]
+    for word in str(t).split():
+        if lines[-1] and len(lines[-1]) + 1 + len(word) > limit: lines.append(word)
+        else: lines[-1] = (lines[-1] + " " + word).strip()
+    return "".join(label(x, round(y + k*size*lh, 1), l, size, weight, fill, anchor) for k, l in enumerate(lines))
+def icon_cards(items, y=140, h=430, gap=22, icon_y=95, arrows=False, size=18, head=24):
+    """A row of cards. items = (heading, text, icon svg, colour). arrows=True joins them as a flow."""
+    n = len(items); gap = 44 if arrows else gap; w = (1120 - gap*(n-1))/n; s = ""
+    for k, (t, sub, icon, col) in enumerate(items):
+        x = 40 + k*(w+gap); cx = x + w/2
+        s += card(x, y, w, h, top=col) + g(cx, y+icon_y, 0.72, icon)
+        s += wrap_label(cx, y+icon_y+100, t, w-24, head, 800, col if col not in (GOLD, TAN) else BROWN)
+        s += wrap_label(cx, y+icon_y+100+head*1.32*(1 if len(t)*head*.56 <= w-24 else 2)+6, sub, w-28, size, 600, MUTED)
+        if arrows and k < n-1: s += arrow(x+w+5, y+h/2, x+w+gap-5, y+h/2, 4)
+    return s
+def table(head, rows, widths, y=135, rh=62, size=18, col=DENIM):
+    """A simple table: head = column names, widths in px (sum 1120). The first column is bold."""
+    s = f'<rect x="40" y="{y}" width="1120" height="46" rx="8" fill="{col}"/>'; x = 40
+    for t, w in zip(head, widths): s += label(x+14, y+30, t, 19, 800, "#fff", "start"); x += w
+    for r, row in enumerate(rows):
+        yy = y + 50 + r*rh; x = 40
+        s += f'<rect x="40" y="{yy}" width="1120" height="{rh-4}" rx="6" fill="{"#fff" if r % 2 == 0 else "#faf7ef"}"/>'
+        for c, (t, w) in enumerate(zip(row, widths)):
+            wt = 800 if c == 0 else 600; two = len(t)*size*(.56 if c == 0 else .53) > w-24
+            s += wrap_label(x+14, yy + rh/2 + (-size*.32 if two else size*.25), t, w-24, size, wt, INK, "start", 1.2); x += w
+    return s
+def bars(rows, y=150, rh=80, x0=380, full=640, top=None):
+    """Horizontal bars. rows = (label, sub-label, value, text shown, colour)."""
+    top = top or max(r[2] for r in rows); s = ""
+    for k, (t, sub, v, txt, col) in enumerate(rows):
+        yy = y + k*rh; w = max(4, v/top*full)
+        s += label(x0-18, yy+(24 if sub else 34), t, 22, 800, INK, "end") + (label(x0-18, yy+47, sub, 16, 600, MUTED, "end") if sub else "")
+        s += f'<rect x="{x0}" y="{yy}" width="{w:.0f}" height="{min(52, rh-18)}" rx="8" fill="{col}"/>' + label(x0+w+14, yy+34, txt, 23, 800, INK, "start")
+    return s
+def worker(col=DENIM):
+    """A garment worker with a safety helmet."""
+    return (f'<path d="M-60,80 V40 Q-60,5 0,5 Q60,5 60,40 V80z" fill="{col}"/><circle cx="0" cy="-28" r="32" fill="#c98f66"/>'
+            f'<path d="M-38,-34 A38,38 0 0 1 38,-34z" fill="{GOLD}"/><rect x="-46" y="-38" width="92" height="9" rx="4" fill="{GOLD}"/>')
+def sun(col=GOLD):
+    return f'<circle r="34" fill="{col}"/>' + "".join(f'<line x1="{46*math.cos(a*math.pi/4):.0f}" y1="{46*math.sin(a*math.pi/4):.0f}" x2="{70*math.cos(a*math.pi/4):.0f}" y2="{70*math.sin(a*math.pi/4):.0f}" stroke="{col}" stroke-width="10" stroke-linecap="round"/>' for a in range(8))
+def bulb(col=GOLD): return f'<path d="M-24,35 C-24,10 -48,0 -48,-32 A48,48 0 0 1 48,-32 C48,0 24,10 24,35z" fill="{col}"/><rect x="-22" y="40" width="44" height="12" rx="4" fill="{GREY}"/><rect x="-18" y="56" width="36" height="12" rx="4" fill="{GREY}"/>'
+def coin(col=GOLD): return "".join(f'<ellipse cx="0" cy="{50-k*22}" rx="58" ry="20" fill="{col}" stroke="{BROWN}" stroke-width="4"/>' for k in range(5))
+def recycle(col=GREEN):
+    """Three arrows chasing each other in a ring."""
+    s = ""
+    for k in range(3):
+        a, b = k*2*math.pi/3, k*2*math.pi/3 + 1.55
+        x1, y1, x2, y2 = (52*f(t) for t in (a, b) for f in (math.cos, math.sin))
+        s += f'<path d="M{x1:.1f},{y1:.1f} A52,52 0 0 1 {x2:.1f},{y2:.1f}" fill="none" stroke="{col}" stroke-width="18"/>'
+        s += f'<path d="M0,-22 L30,0 L0,22z" fill="{col}" transform="translate({x2:.1f},{y2:.1f}) rotate({math.degrees(b)+90:.0f})"/>'
+    return s
+def paper(col=GREEN, mark="✓"): return f'<rect x="-52" y="-70" width="104" height="140" rx="8" fill="#fff" stroke="{INK}" stroke-width="4"/>' + "".join(f'<rect x="-34" y="{y}" width="68" height="7" rx="3" fill="{GREY}"/>' for y in (-48, -30, -12)) + f'<circle cx="22" cy="36" r="24" fill="{col}"/>' + label(22, 45, mark, 26, 800, "#fff")
 
 def save(path, svg):
     os.makedirs(os.path.dirname(path), exist_ok=True)
