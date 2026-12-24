@@ -12,7 +12,8 @@ nonwoven(), tshirt(), shirt(), factory(), ship(), sheep(), cocoon(), flax(), dro
 needle(), scissors(), box(), magnifier(), tag(), roll(), map_pin(), tree(), barrel(), spinneret(),
 bale(), gin(), seed(), bottle(), cow(), fibre(), jute(), hank(), stem_section(), chips(), rollers(), pulp(), bath(),
 card_drum(), sliver_can(), bobbin(), twisted(), ply(), strand(), yarn_type(),
-beam(), harness(), reed(), shuttle(), plain_weave(). Add new icons here when needed.
+beam(), harness(), reed(), shuttle(), plain_weave(),
+weave(), float_line(). Add new icons here when needed.
 """
 import math, os
 DENIM="#1f4e8c"; SKY="#1ea0e6"; GREEN="#0a7a4a"; CREAM="#fdfcf9"; PAPER="#f4f0e6"; INK="#1b1d22"
@@ -259,6 +260,36 @@ def plain_weave(ends=8, picks=6, gap=50, w=26, warp=DENIM, weft=GOLD, selvedge=T
         s += f'<rect x="{-gap*.55-1}" y="{j*gap-w/2}" width="{W+gap*1.1+2}" height="{w}" fill="{weft}"/>'
         s += "".join(f'<rect x="{i*gap-w/2}" y="{j*gap-w/2-5}" width="{w}" height="{w+10}" fill="{warp}"/><path d="M{i*gap-w/2},{j*gap-w/2-5} v{w+10} M{i*gap+w/2},{j*gap-w/2-5} v{w+10}" stroke="{PAPER}" stroke-width="3"/>' for i in range(ends) if (i+j) % 2 == 0)
     return s
+
+def weave(up, ends=10, picks=10, gap=30, w=22, warp=DENIM, weft=GOLD):
+    """Any weave close-up from (0,0). up(i, j) says if warp end i lies on top of weft pick j (j counts downwards).
+    Plain: (i+j)%2==0. Right-hand 3/1 twill: (i+j)%4!=0. 5-end warp satin: (i-2*j)%5!=0."""
+    W, H, e = ends*gap, picks*gap, (gap-w)/2
+    s = f'<rect width="{W}" height="{H}" fill="#e9e2d0"/>'
+    s += "".join(f'<rect x="{i*gap+e}" y="0" width="{w}" height="{H}" fill="{warp}" opacity=".55"/>' for i in range(ends))
+    for j in range(picks):
+        s += f'<rect x="0" y="{j*gap+e}" width="{W}" height="{w}" fill="{weft}"/>'
+    for i in range(ends):
+        j = 0
+        while j < picks:
+            if not up(i, j): j += 1; continue
+            k = j
+            while k < picks and up(i, k): k += 1
+            y1 = 0 if j == 0 else j*gap+1; y2 = H if k == picks else k*gap-1
+            s += f'<rect x="{i*gap+e}" y="{y1}" width="{w}" height="{y2-y1}" rx="6" fill="{warp}" stroke="{PAPER}" stroke-width="1.5"/>'
+            j = k
+    return s
+def float_line(over, under=1, n=12, gap=50, amp=24, col=DENIM, weft=GOLD, r=12):
+    """One warp yarn seen from the side, passing over and under a row of n weft yarns (circles), from (0,0)."""
+    side = [-1 if k % (over+under) < over else 1 for k in range(n)]
+    d = f"M{-gap/2:.0f},{side[0]*amp}"
+    for k in range(n):
+        x = k*gap
+        d += f" L{x+gap*.2:.0f},{side[k]*amp}"
+        if k < n-1: d += f" C{x+gap*.5:.0f},{side[k]*amp} {x+gap*.5:.0f},{side[k+1]*amp} {x+gap*.8:.0f},{side[k+1]*amp}"
+    d += f" L{(n-.5)*gap:.0f},{side[-1]*amp}"
+    dots = "".join(f'<circle cx="{k*gap}" cy="0" r="{r}" fill="{weft}" stroke="{INK}" stroke-width="2.5"/>' for k in range(n))
+    return dots + f'<path d="{d}" fill="none" stroke="{col}" stroke-width="9" stroke-linecap="round"/>'
 
 def save(path, svg):
     os.makedirs(os.path.dirname(path), exist_ok=True)
