@@ -7,6 +7,7 @@ summary: "Bangladesh Bank offers 7% loans to help garment factories pay wages, M
 hero_topics: [finance-banking, chemicals-compliance, eu-policy]
 hero: /assets/news/headers/2026-12-24-top-10-textile-news-24-december-2026.jpg
 hero_alt: "Textile2Business header for Top 10 textile and garment news: 24 December 2026"
+image: /assets/social/2026-12-24-top-10-textile-news-24-december-2026.jpg
 ---
 Here are the ten stories we think matter most to textile and garment businesses today. Each one is a short summary in our own words, with a link to the original report so you can read more.
 
