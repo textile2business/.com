@@ -13,7 +13,7 @@ needle(), scissors(), box(), magnifier(), tag(), roll(), map_pin(), tree(), barr
 bale(), gin(), seed(), bottle(), cow(), fibre(), jute(), hank(), stem_section(), chips(), rollers(), pulp(), bath(),
 card_drum(), sliver_can(), bobbin(), twisted(), ply(), strand(), yarn_type(),
 beam(), harness(), reed(), shuttle(), plain_weave(),
-weave(), float_line().
+weave(), float_line(), weft_loops(), warp_loops(), latch_needle().
 Layouts: wrap_label(), icon_cards(), table(), bars(). More icons: worker(), sun(), bulb(), coin(), recycle(), paper().
 Add new icons here when needed.
 """
@@ -292,6 +292,63 @@ def float_line(over, under=1, n=12, gap=50, amp=24, col=DENIM, weft=GOLD, r=12):
     d += f" L{(n-.5)*gap:.0f},{side[-1]*amp}"
     dots = "".join(f'<circle cx="{k*gap}" cy="0" r="{r}" fill="{weft}" stroke="{INK}" stroke-width="2.5"/>' for k in range(n))
     return dots + f'<path d="{d}" fill="none" stroke="{col}" stroke-width="9" stroke-linecap="round"/>'
+
+def _line(pts, col, w):
+    d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    return f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linejoin="round"/>'
+def _clip(W, H, inner, key):
+    return f'<clipPath id="{key}"><rect width="{W:.0f}" height="{H:.0f}" rx="8"/></clipPath><g clip-path="url(#{key})"><rect width="{W:.0f}" height="{H:.0f}" fill="{PAPER}"/>{inner}</g>'
+def weft_loops(col, wales=6, courses=5, sx=84, sy=60, w=11, key="wl"):
+    """Weft knit (single jersey face) close-up from (0,0), size wales*sx by courses*sy.
+    col(r, c) gives the colour of the loop in course r (0 = bottom) and wale c."""
+    W, H = wales*sx, courses*sy; A, B, N = sx*.22, sy*.76, 48
+    def pt(r, c, t):  # t from 0 to 2*pi is one loop, its head at pi
+        return (c*sx + t/(2*math.pi)*sx + A*math.sin(2*t), H - sy*(r+.5) + B*math.cos(t))
+    seg = lambda r, c, a, b, n: [pt(r, c, a + (b-a)*k/n) for k in range(n+1)]
+    def cross(p, q, u, v):
+        d = (q[0]-p[0])*(v[1]-u[1]) - (q[1]-p[1])*(v[0]-u[0])
+        if abs(d) < 1e-9: return None
+        a = ((u[0]-p[0])*(v[1]-u[1]) - (u[1]-p[1])*(v[0]-u[0]))/d; b = ((u[0]-p[0])*(q[1]-p[1]) - (u[1]-p[1])*(q[0]-p[0]))/d
+        return a if 0 <= a < 1 and 0 <= b < 1 else None
+    base, over = "", ""; T = 2*math.pi
+    for r in range(-1, courses+1):
+        row = "M" + " L".join(f"{x:.1f},{y:.1f}" for c in range(wales) for x, y in seg(r, c, 0, T, N))
+        base += f'<path d="{row}" fill="none" stroke="{PAPER}" stroke-width="{w+5}" stroke-linejoin="round"/>'
+        for c in range(wales): base += _line(seg(r, c, -.05, T+.05, N), col(r, c), w)
+    # where the feet of the next course meet the legs of this course, the legs lie on top
+    old = seg(0, 0, 0, T, 120); nxt = [q for c in (-1, 0, 1) for q in seg(1, c, 0, T, 120)]; hits = []
+    for i in range(120):
+        for j in range(len(nxt)-1):
+            a = cross(old[i], old[i+1], nxt[j], nxt[j+1])
+            if a is not None: hits.append((i+a)/120*T)
+    hits = [t for t in hits if abs(t-math.pi) > max(abs(h-math.pi) for h in hits)*.75]
+    for r in range(-1, courses+1):
+        for c in range(wales):
+            for t in hits: over += _line(seg(r, c, t-.3, t+.3, 10), PAPER, w+5) + _line(seg(r, c, t-.4, t+.4, 12), col(r, c), w)
+    return _clip(W, H, base+over, key)
+def warp_loops(col, wales=6, courses=5, sx=84, sy=60, w=10, key="wp"):
+    """Warp knit (simple tricot) close-up from (0,0). Each yarn k makes a loop in wale k, then in wale k+1, and so on
+    (a zigzag up the fabric). col(k) gives the colour of yarn k (from -1 to wales-1)."""
+    W, H = wales*sx, courses*sy; f, L, back, front = sx*.13, sy*.62, "", ""
+    y = lambda r: H - sy*(r+.5); wale = lambda k, r: (k + r % 2 + .5)*sx
+    for r in range(-1, courses+1):
+        for k in range(-1, wales):
+            x = wale(k, r); n = -1 if r % 2 else 1; x2 = wale(k, r+1)
+            run = [(x+f*n, y(r)+L), (x2+f*n, y(r+1)+L)]
+            back += _line(run, PAPER, w*.8+5) + _line(run, col(k), w*.8)
+    for r in range(-1, courses+1):
+        for k in range(-1, wales):
+            x, b, h = wale(k, r), sx*.36, sy*.72
+            d = (f"M{x-f:.1f},{y(r)+L:.1f} C{x-f:.1f},{y(r)+L*.3:.1f} {x-b:.1f},{y(r)+L*.1:.1f} {x-b:.1f},{y(r)-h*.35:.1f} C{x-b:.1f},{y(r)-h*1.15:.1f} {x+b:.1f},{y(r)-h*1.15:.1f} {x+b:.1f},{y(r)-h*.35:.1f} "
+                 f"C{x+b:.1f},{y(r)+L*.1:.1f} {x+f:.1f},{y(r)+L*.3:.1f} {x+f:.1f},{y(r)+L:.1f}")
+            front += f'<path d="{d}" fill="none" stroke="{PAPER}" stroke-width="{w+5}"/><path d="{d}" fill="none" stroke="{col(k)}" stroke-width="{w}" stroke-linecap="round"/>'
+    return _clip(W, H, back+front, key)
+def latch_needle(latch="open", col="#7d8594", h=230):
+    """A latch needle seen from the side, hook top at (0,0), stem going down h px. latch: open or closed."""
+    s = f'<path d="M0,{h} V16 C0,-8 32,-8 32,16 V26" fill="none" stroke="{col}" stroke-width="11" stroke-linecap="round"/>'
+    s += (f'<path d="M3,78 L31,34" stroke="{INK}" stroke-width="7" stroke-linecap="round"/>' if latch == "closed"
+          else f'<path d="M3,78 L33,118" stroke="{INK}" stroke-width="7" stroke-linecap="round"/>')
+    return s + f'<circle cx="0" cy="78" r="5" fill="#fff" stroke="{INK}" stroke-width="2.5"/>'
 
 # ---- ready-made layouts ----
 def wrap_label(x, y, t, width, size=18, weight=600, fill=INK, anchor="middle", lh=1.32):
