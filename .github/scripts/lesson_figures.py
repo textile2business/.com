@@ -13,7 +13,7 @@ needle(), scissors(), box(), magnifier(), tag(), roll(), map_pin(), tree(), barr
 bale(), gin(), seed(), bottle(), cow(), fibre(), jute(), hank(), stem_section(), chips(), rollers(), pulp(), bath(),
 card_drum(), sliver_can(), bobbin(), twisted(), ply(), strand(), yarn_type(),
 beam(), harness(), reed(), shuttle(), plain_weave(),
-weave(), float_line(), weft_loops(), warp_loops(), latch_needle().
+weave(), float_line(), weft_loops(), warp_loops(), latch_needle(), stitches(), fuzz(), needle_yarn(), loopback().
 Layouts: wrap_label(), icon_cards(), table(), bars(). More icons: worker(), sun(), bulb(), coin(), recycle(), paper().
 Add new icons here when needed.
 """
@@ -349,6 +349,50 @@ def latch_needle(latch="open", col="#7d8594", h=230):
     s += (f'<path d="M3,78 L31,34" stroke="{INK}" stroke-width="7" stroke-linecap="round"/>' if latch == "closed"
           else f'<path d="M3,78 L33,118" stroke="{INK}" stroke-width="7" stroke-linecap="round"/>')
     return s + f'<circle cx="0" cy="78" r="5" fill="#fff" stroke="{INK}" stroke-width="2.5"/>'
+
+def stitches(kinds, rows=6, sx=26, sy=26, col=DENIM, back=None):
+    """A simple knit swatch from (0,0). kinds is one letter per wale: K = face loops (a column of Vs), P = back loops (rows of arcs)."""
+    W, H = len(kinds)*sx, rows*sy; back = back or col; s = f'<rect width="{W}" height="{H}" rx="6" fill="#dfe7f1"/>'
+    for c, k in enumerate(kinds):
+        x = c*sx + sx/2
+        if k == "P": s += f'<rect x="{c*sx}" y="0" width="{sx}" height="{H}" fill="rgba(27,29,34,.13)"/>'
+        for r in range(rows):
+            y = r*sy
+            if k == "K": s += "".join(f'<path d="M{x+d*sx*.33:.1f},{y+sy*.2:.1f} L{x+d*sx*.1:.1f},{y+sy*.82:.1f}" stroke="{col}" stroke-width="{sx*.28:.1f}" stroke-linecap="round"/>' for d in (-1, 1))
+            else: s += f'<path d="M{x-sx*.36:.1f},{y+sy*.74:.1f} Q{x:.1f},{y-sy*.12:.1f} {x+sx*.36:.1f},{y+sy*.74:.1f}" fill="none" stroke="{back}" stroke-width="{sx*.2:.1f}" stroke-linecap="round"/>'
+    return s
+def fuzz(W, H, col="#c9d6e6", n=420, seed=3, hair=("#ffffff", "#eef3f9", "#9fb4cd")):
+    """A brushed, fluffy surface from (0,0)."""
+    import random; q = random.Random(seed); s = f'<rect width="{W}" height="{H}" rx="6" fill="{col}"/>'
+    for _ in range(n):
+        x, y, a = q.uniform(8, W-8), q.uniform(8, H-8), q.uniform(0, 6.28); dx, dy = 7*math.cos(a), 7*math.sin(a)
+        s += f'<path d="M{x-dx:.1f},{y-dy:.1f} Q{x+dy*.8:.1f},{y-dx*.8:.1f} {x+dx:.1f},{y+dy:.1f}" fill="none" stroke="{q.choice(hair)}" stroke-width="2" stroke-linecap="round"/>'
+    return s
+def needle_yarn(kind, n=6, gap=44, d=46, c1=DENIM, c2=GOLD):
+    """Needles (dots) seen from above and the path of the yarn, from (0,0). kind: jersey, rib or interlock."""
+    dot = lambda x, y: f'<circle cx="{x:.0f}" cy="{y}" r="7" fill="{INK}"/>'
+    def path(pts, col):  # pts = (x, y, side): side -1 wraps over the top of the dot, 1 wraps under it
+        s = f"M{pts[0][0]-gap*.5:.1f},{0 if kind != 'jersey' else pts[0][1]+15}"
+        for x, y, u in pts:
+            s += (f" C{x-gap*.12:.1f},{y-u*22:.1f} {x-24:.1f},{y+u*18:.1f} {x:.1f},{y+u*18:.1f} C{x+24:.1f},{y+u*18:.1f} {x+gap*.12:.1f},{y-u*22:.1f} {x+gap*.5 if kind != 'interlock' else x+gap*.5:.1f},{0 if kind != 'jersey' else y+15}")
+        return f'<path d="{s}" fill="none" stroke="{col}" stroke-width="6" stroke-linecap="round"/>'
+    if kind == "jersey": pts = [(k*gap, 0, -1) for k in range(n)]; return path(pts, c1) + "".join(dot(x, y) for x, y, _ in pts)
+    if kind == "rib": pts = [(k*gap, -d if k % 2 else d, -1 if k % 2 else 1) for k in range(n)]; return path(pts, c1) + "".join(dot(x, y) for x, y, _ in pts)
+    a = [(k*gap, -d if k % 2 else d, -1 if k % 2 else 1) for k in range(n)]; b = [(x, -y, -u) for x, y, u in a]
+    return path(b, c2) + path(a, c1) + "".join(dot(x, y) for x, y, _ in a+b)
+def loopback(n=6, gap=46, brushed=False, face=DENIM, pile=GOLD, seed=5):
+    """French terry seen from the side, from (0,0): a jersey face on top and loops hanging below. brushed=True gives fleece."""
+    import random; q = random.Random(seed); W = n*gap; s = ""
+    if brushed:
+        for _ in range(n*70):
+            x, h = q.uniform(4, W-4), q.uniform(24, 66); e = q.uniform(-16, 16)
+            s += f'<path d="M{x:.1f},14 Q{x+e:.1f},{14+h*.5:.1f} {x+e*.3+q.uniform(-10, 10):.1f},{14+h:.1f}" fill="none" stroke="{q.choice([pile, "#dcc262", "#b08d1c"])}" stroke-width="1.8" stroke-linecap="round"/>'
+    else:
+        for k in range(n):
+            x = k*gap + gap/2
+            s += f'<path d="M{x-8:.1f},12 C{x-30:.1f},84 {x+30:.1f},84 {x+8:.1f},12" fill="none" stroke="{pile}" stroke-width="7"/>'
+    s += f'<rect x="0" y="-14" width="{W}" height="30" rx="8" fill="{face}"/>'
+    return s + "".join(f'<path d="M{x},-7 q7,14 14,0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/>' for x in range(8, W-16, 22))
 
 # ---- ready-made layouts ----
 def wrap_label(x, y, t, width, size=18, weight=600, fill=INK, anchor="middle", lh=1.32):
