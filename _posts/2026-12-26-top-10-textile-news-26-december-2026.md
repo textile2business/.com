@@ -7,6 +7,7 @@ summary: "Just over half of India's exports to the US could face an extra 17% ta
 hero_topics: [trade-tariffs, uk-market, shipping-exports]
 hero: /assets/news/headers/2026-12-26-top-10-textile-news-26-december-2026.jpg
 hero_alt: "Textile2Business header for Top 10 textile and garment news: 26 December 2026"
+image: /assets/social/2026-12-26-top-10-textile-news-26-december-2026.jpg
 ---
 Here are the ten stories we think matter most to textile and garment businesses today. Each one is a short summary in our own words, with a link to the original report so you can read more.
 
