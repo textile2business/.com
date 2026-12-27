@@ -13,7 +13,7 @@ needle(), scissors(), box(), magnifier(), tag(), roll(), map_pin(), tree(), barr
 bale(), gin(), seed(), bottle(), cow(), fibre(), jute(), hank(), stem_section(), chips(), rollers(), pulp(), bath(),
 card_drum(), sliver_can(), bobbin(), twisted(), ply(), strand(), yarn_type(),
 beam(), harness(), reed(), shuttle(), plain_weave(),
-weave(), float_line(), weft_loops(), warp_loops(), latch_needle(), stitches(), fuzz(), needle_yarn(), loopback().
+weave(), float_line(), weft_loops(), warp_loops(), latch_needle(), stitches(), fuzz(), needle_yarn(), loopback(), balance(), range_bars().
 Layouts: wrap_label(), icon_cards(), table(), bars(). More icons: worker(), sun(), bulb(), coin(), recycle(), paper().
 Add new icons here when needed.
 """
@@ -394,6 +394,11 @@ def loopback(n=6, gap=46, brushed=False, face=DENIM, pile=GOLD, seed=5):
     s += f'<rect x="0" y="-14" width="{W}" height="30" rx="8" fill="{face}"/>'
     return s + "".join(f'<path d="M{x},-7 q7,14 14,0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/>' for x in range(8, W-16, 22))
 
+def balance(reading="1.80 g", col=DENIM):
+    """A lab balance with a digital display. The top of the pan is at y=0, so draw the sample just above it."""
+    return (f'<rect x="-78" y="0" width="156" height="12" rx="6" fill="{GREY}"/><rect x="-14" y="12" width="28" height="20" fill="{GREY}"/>'
+            f'<path d="M-80,32 H80 L100,104 H-100z" fill="{col}"/><rect x="-62" y="46" width="124" height="42" rx="6" fill="#dff0e4"/>' + label(0, 77, reading, 27, 800))
+
 # ---- ready-made layouts ----
 def wrap_label(x, y, t, width, size=18, weight=600, fill=INK, anchor="middle", lh=1.32):
     """Text broken into lines that fit width (px); y is the baseline of the first line."""
@@ -430,6 +435,16 @@ def bars(rows, y=150, rh=80, x0=380, full=640, top=None):
         yy = y + k*rh; w = max(4, v/top*full)
         s += label(x0-18, yy+(24 if sub else 34), t, 22, 800, INK, "end") + (label(x0-18, yy+47, sub, 16, 600, MUTED, "end") if sub else "")
         s += f'<rect x="{x0}" y="{yy}" width="{w:.0f}" height="{min(52, rh-18)}" rx="8" fill="{col}"/>' + label(x0+w+14, yy+34, txt, 23, 800, INK, "start")
+    return s
+def range_bars(rows, y=150, rh=70, x0=330, full=780, lo=0, hi=600, tick=100, unit=""):
+    """Floating bars for low-to-high ranges. rows = (label, sub-label, low, high, text shown, colour)."""
+    px = lambda v: x0 + (v-lo)/(hi-lo)*full; bottom = y + rh*len(rows); s = ""
+    for v in range(lo, hi+1, tick):
+        s += f'<line x1="{px(v):.0f}" y1="{y-8}" x2="{px(v):.0f}" y2="{bottom}" stroke="#d9d2c0" stroke-width="2"/>' + label(round(px(v)), bottom+26, f"{v}{unit}", 17, 700, MUTED)
+    for k, (t, sub, a, b, txt, col) in enumerate(rows):
+        yy = y + k*rh; m = yy + (rh-14)/2
+        s += label(x0-22, m-1 if sub else m+8, t, 22, 800, INK, "end") + (label(x0-22, m+21, sub, 16, 600, MUTED, "end") if sub else "")
+        s += f'<rect x="{px(a):.0f}" y="{yy+4}" width="{px(b)-px(a):.0f}" height="{rh-22}" rx="8" fill="{col}"/><rect x="{px(b)+5:.0f}" y="{m-16:.0f}" width="{14+11.5*len(txt):.0f}" height="34" fill="#fff"/>' + label(round(px(b)+12), m+8, txt, 21, 800, INK, "start")
     return s
 def worker(col=DENIM):
     """A garment worker with a safety helmet."""
