@@ -7,6 +7,7 @@ summary: "Chattogram port's yards are 80% full with garment raw materials among 
 hero_topics: [shipping-exports, trucks-logistics, finance-banking]
 hero: /assets/news/headers/2026-12-28-top-10-textile-news-28-december-2026.jpg
 hero_alt: "Textile2Business header for Top 10 textile and garment news: 28 December 2026"
+image: /assets/social/2026-12-28-top-10-textile-news-28-december-2026.jpg
 ---
 Here are the ten stories we think matter most to textile and garment businesses today. Each one is a short summary in our own words, with a link to the original report so you can read more.
 
