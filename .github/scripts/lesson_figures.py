@@ -13,7 +13,7 @@ needle(), scissors(), box(), magnifier(), tag(), roll(), map_pin(), tree(), barr
 bale(), gin(), seed(), bottle(), cow(), fibre(), jute(), hank(), stem_section(), chips(), rollers(), pulp(), bath(),
 card_drum(), sliver_can(), bobbin(), twisted(), ply(), strand(), yarn_type(),
 beam(), harness(), reed(), shuttle(), plain_weave(),
-weave(), float_line(), weft_loops(), warp_loops(), latch_needle(), stitches(), fuzz(), needle_yarn(), loopback(), balance(), range_bars().
+weave(), float_line(), weft_loops(), warp_loops(), latch_needle(), stitches(), fuzz(), needle_yarn(), loopback(), balance(), range_bars(), jeans(), indigo_yarn().
 Layouts: wrap_label(), icon_cards(), table(), bars(). More icons: worker(), sun(), bulb(), coin(), recycle(), paper().
 Add new icons here when needed.
 """
@@ -464,6 +464,28 @@ def recycle(col=GREEN):
         s += f'<path d="M0,-22 L30,0 L0,22z" fill="{col}" transform="translate({x2:.1f},{y2:.1f}) rotate({math.degrees(b)+90:.0f})"/>'
     return s
 def paper(col=GREEN, mark="✓"): return f'<rect x="-52" y="-70" width="104" height="140" rx="8" fill="#fff" stroke="{INK}" stroke-width="4"/>' + "".join(f'<rect x="-34" y="{y}" width="68" height="7" rx="3" fill="{GREY}"/>' for y in (-48, -30, -12)) + f'<circle cx="22" cy="36" r="24" fill="{col}"/>' + label(22, 45, mark, 26, 800, "#fff")
+
+def jeans(col=DENIM, fade=None, fade_op=.75, key="jn", extra=""):
+    """A pair of five-pocket jeans, about 180 px tall. fade = colour of worn patches on the thighs and knees (key must be unique per canvas).
+    extra = more SVG drawn on the legs."""
+    leg = "M-46,-88 H46 L62,88 H12 L0,-22 L-12,88 H-62z"
+    s = f'<clipPath id="{key}"><path d="{leg}"/></clipPath><path d="{leg}" fill="{col}"/>'
+    if fade:
+        s += (f'<radialGradient id="{key}f"><stop offset="0" stop-color="{fade}" stop-opacity="{fade_op}"/><stop offset="1" stop-color="{fade}" stop-opacity="0"/></radialGradient><g clip-path="url(#{key})">'
+              + "".join(f'<ellipse cx="{x}" cy="{y}" rx="24" ry="{r}" fill="url(#{key}f)"/>' for x, y, r in ((-29, -18, 38), (29, -18, 38), (-35, 36, 24), (35, 36, 24))) + '</g>')
+    s += f'<g clip-path="url(#{key})">{extra}</g>'
+    st = f'fill="none" stroke="{GOLD}" stroke-width="2.5" stroke-dasharray="5 3"'
+    s += f'<path d="M-47,-74 H47" {st}/><path d="M-42,-52 Q-20,-50 -18,-73 M42,-52 Q20,-50 18,-73" {st}/><path d="M0,-73 V-24 M9,-73 V-46 Q8,-36 0,-34" {st}/><path d="M-60,80 H-13 M13,80 H60" {st}/>'
+    s += "".join(f'<circle cx="{x}" cy="{y}" r="3" fill="#b8703a"/>' for x, y in ((-41,-53), (-19,-72), (41,-53), (19,-72)))
+    return s + f'<circle cx="0" cy="-81" r="5" fill="#b8703a"/>'
+def indigo_yarn(r=70, ring=20, col=DENIM, core="#fbf8f0", worn=False):
+    """Cut end of a ring-dyed yarn: a blue ring round a white core of fibres. worn=True rubs the ring away along the top."""
+    s = f'<circle r="{r}" fill="{core}" stroke="{TAN}" stroke-width="2"/>'
+    a = r - ring/2
+    if worn: s += f'<path d="M{-a*.77:.1f},{-a*.64:.1f} A{a},{a} 0 1 0 {a*.77:.1f},{-a*.64:.1f}" fill="none" stroke="{col}" stroke-width="{ring}"/>'
+    else: s += f'<circle r="{a}" fill="none" stroke="{col}" stroke-width="{ring}"/>'
+    dots = [(0, 0)] + [(q*math.cos(k*2*math.pi/n + q), q*math.sin(k*2*math.pi/n + q)) for q, n in ((16, 6), (32, 11)) if q < r-ring-5 for k in range(n)]
+    return s + "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="none" stroke="{TAN}" stroke-width="2.5"/>' for x, y in dots)
 
 def save(path, svg):
     os.makedirs(os.path.dirname(path), exist_ok=True)
