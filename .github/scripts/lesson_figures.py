@@ -13,7 +13,7 @@ needle(), scissors(), box(), magnifier(), tag(), roll(), map_pin(), tree(), barr
 bale(), gin(), seed(), bottle(), cow(), fibre(), jute(), hank(), stem_section(), chips(), rollers(), pulp(), bath(),
 card_drum(), sliver_can(), bobbin(), twisted(), ply(), strand(), yarn_type(),
 beam(), harness(), reed(), shuttle(), plain_weave(),
-weave(), float_line(), weft_loops(), warp_loops(), latch_needle(), stitches(), fuzz(), needle_yarn(), loopback(), balance(), range_bars(), jeans(), indigo_yarn().
+weave(), float_line(), weft_loops(), warp_loops(), latch_needle(), stitches(), fuzz(), needle_yarn(), loopback(), balance(), range_bars(), jeans(), indigo_yarn(), flame(), cloth(), ribbon_fibre().
 Layouts: wrap_label(), icon_cards(), table(), bars(). More icons: worker(), sun(), bulb(), coin(), recycle(), paper().
 Add new icons here when needed.
 """
@@ -490,3 +490,21 @@ def indigo_yarn(r=70, ring=20, col=DENIM, core="#fbf8f0", worn=False):
 def save(path, svg):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w").write(svg)
+
+def flame(col="#e07b28"):
+    """A gas flame, base at (0,0), about 60 px tall."""
+    return f'<path d="M0,-60 C6,-36 24,-28 20,-10 A20,16 0 0 1 -20,-10 C-22,-26 -6,-34 0,-60z" fill="{col}"/><path d="M0,-32 C4,-20 11,-15 9,-6 A9,7 0 0 1 -9,-6 C-10,-15 -3,-19 0,-32z" fill="#f7d774"/>'
+def cloth(c1="#fff", c2="#eee", line="#b9b2a0", size=150, n=7):
+    """A square swatch of plain-woven cloth in pale colours, with an outline round each yarn."""
+    s = size/n; o = -size/2
+    out = f'<rect x="{o}" y="{o}" width="{size}" height="{size}" fill="{c2}" stroke="{line}" stroke-width="3"/>'
+    return out + "".join(f'<rect x="{o+i*s+2:.1f}" y="{o+j*s+2:.1f}" width="{s-4:.1f}" height="{s-4:.1f}" rx="4" fill="{c1 if (i+j)%2==0 else c2}" stroke="{line}" stroke-width="1.5"/>' for i in range(n) for j in range(n))
+def ribbon_fibre(n=400, w=44, turns=4, col="#f3ead2", line=BROWN):
+    """A raw cotton fibre from the side: a flat, twisted ribbon n px long, centred on (0,0)."""
+    f = lambda x: w/2*(.22 + .78*abs(math.cos(math.pi*turns*x/n)))
+    up = [(x-n/2, -f(x)) for x in range(0, n+1, 4)]; dn = [(x-n/2, f(x)) for x in range(n, -1, -4)]
+    s = f'<polygon points="{" ".join(f"{x:.0f},{y:.1f}" for x, y in up+dn)}" fill="{col}" stroke="{line}" stroke-width="3" stroke-linejoin="round"/>'
+    for k in range(turns):
+        x = (k+.5)*n/turns - n/2
+        s += f'<path d="M{x-24:.0f},{-w*.36:.0f} Q{x-8:.0f},{-w*.05:.0f} {x+24:.0f},{w*.36:.0f}" fill="none" stroke="{line}" stroke-width="3"/>'
+    return s
