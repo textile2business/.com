@@ -13,7 +13,7 @@ needle(), scissors(), box(), magnifier(), tag(), roll(), map_pin(), tree(), barr
 bale(), gin(), seed(), bottle(), cow(), fibre(), jute(), hank(), stem_section(), chips(), rollers(), pulp(), bath(),
 card_drum(), sliver_can(), bobbin(), twisted(), ply(), strand(), yarn_type(),
 beam(), harness(), reed(), shuttle(), plain_weave(),
-weave(), float_line(), weft_loops(), warp_loops(), latch_needle(), stitches(), fuzz(), needle_yarn(), loopback(), balance(), range_bars(), jeans(), indigo_yarn(), flame(), cloth(), ribbon_fibre().
+weave(), float_line(), weft_loops(), warp_loops(), latch_needle(), stitches(), fuzz(), needle_yarn(), loopback(), balance(), range_bars(), jeans(), indigo_yarn(), flame(), cloth(), ribbon_fibre(), tuft(), check_cloth(), heather(), dye_tank().
 Layouts: wrap_label(), icon_cards(), table(), bars(). More icons: worker(), sun(), bulb(), coin(), recycle(), paper().
 Add new icons here when needed.
 """
@@ -508,3 +508,29 @@ def ribbon_fibre(n=400, w=44, turns=4, col="#f3ead2", line=BROWN):
         x = (k+.5)*n/turns - n/2
         s += f'<path d="M{x-24:.0f},{-w*.36:.0f} Q{x-8:.0f},{-w*.05:.0f} {x+24:.0f},{w*.36:.0f}" fill="none" stroke="{line}" stroke-width="3"/>'
     return s
+
+def tuft(cols=("#1f4e8c",), size=70, n=70, seed=5):
+    """A loose tuft of fibre, centred on (0,0). cols = colours of the curly fibres."""
+    import random; q = random.Random(seed); s = ""
+    for _ in range(n):
+        a, r = q.uniform(0, 6.28), size*.62*math.sqrt(q.random()); x, y, t = r*math.cos(a)*1.15, r*math.sin(a)*.85, q.uniform(0, 6.28)
+        dx, dy = size*.3*math.cos(t), size*.3*math.sin(t)
+        s += f'<path d="M{x-dx:.1f},{y-dy:.1f} Q{x+dy:.1f},{y-dx:.1f} {x+dx:.1f},{y+dy:.1f}" fill="none" stroke="{q.choice(cols)}" stroke-width="5" stroke-linecap="round"/>'
+    return s
+def check_cloth(base="#fff", c1=DENIM, c2=RED, size=120):
+    """A yarn-dyed check: coloured warp and weft stripes crossing on a pale base."""
+    o = -size/2; s = f'<rect x="{o}" y="{o}" width="{size}" height="{size}" fill="{base}"/>'
+    for f, w, c in ((.08, .2, c1), (.39, .06, c2), (.55, .2, c1), (.86, .06, c2)):
+        s += f'<rect x="{o+f*size:.1f}" y="{o}" width="{w*size:.1f}" height="{size}" fill="{c}" opacity=".6"/><rect x="{o}" y="{o+f*size:.1f}" width="{size}" height="{w*size:.1f}" fill="{c}" opacity=".6"/>'
+    return s + f'<rect x="{o}" y="{o}" width="{size}" height="{size}" fill="none" stroke="{INK}" stroke-width="2" opacity=".45"/>'
+def heather(size=120, base="#c6cad1", cols=("#3a3f49", "#ffffff", "#8d939e"), n=260, seed=9):
+    """A heather (melange) swatch: short flecks of different coloured fibre."""
+    import random; q = random.Random(seed); o = -size/2; s = f'<rect x="{o}" y="{o}" width="{size}" height="{size}" fill="{base}"/>'
+    for _ in range(n):
+        x, y = q.uniform(o+7, -o-7), q.uniform(o+3, -o-3)
+        s += f'<line x1="{x-5:.1f}" y1="{y+1:.1f}" x2="{x+5:.1f}" y2="{y-1:.1f}" stroke="{q.choice(cols)}" stroke-width="2.4" stroke-linecap="round"/>'
+    return s + f'<rect x="{o}" y="{o}" width="{size}" height="{size}" fill="none" stroke="{INK}" stroke-width="2" opacity=".45"/>'
+def dye_tank(liquor=SKY, op=.4, inner="", w=200, h=170):
+    """An open dye tank, centred on (0,0), filled with liquor. inner = SVG drawn in the bath."""
+    return (f'<rect x="{-w/2}" y="{-h/2+30}" width="{w}" height="{h-30}" rx="8" fill="#fff"/><rect x="{-w/2}" y="{-h/2+30}" width="{w}" height="{h-30}" rx="8" fill="{liquor}" opacity="{op}"/>{inner}'
+            f'<path d="M{-w/2},{-h/2} V{h/2-10} Q{-w/2},{h/2} {-w/2+10},{h/2} H{w/2-10} Q{w/2},{h/2} {w/2},{h/2-10} V{-h/2}" fill="none" stroke="{INK}" stroke-width="6" stroke-linecap="round"/>')
