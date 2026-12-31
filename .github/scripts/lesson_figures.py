@@ -13,7 +13,7 @@ needle(), scissors(), box(), magnifier(), tag(), roll(), map_pin(), tree(), barr
 bale(), gin(), seed(), bottle(), cow(), fibre(), jute(), hank(), stem_section(), chips(), rollers(), pulp(), bath(),
 card_drum(), sliver_can(), bobbin(), twisted(), ply(), strand(), yarn_type(),
 beam(), harness(), reed(), shuttle(), plain_weave(),
-weave(), float_line(), weft_loops(), warp_loops(), latch_needle(), stitches(), fuzz(), needle_yarn(), loopback(), balance(), range_bars(), jeans(), indigo_yarn(), flame(), cloth(), ribbon_fibre(), tuft(), check_cloth(), heather(), dye_tank().
+weave(), float_line(), weft_loops(), warp_loops(), latch_needle(), stitches(), fuzz(), needle_yarn(), loopback(), balance(), range_bars(), jeans(), indigo_yarn(), flame(), cloth(), ribbon_fibre(), tuft(), check_cloth(), heather(), dye_tank(), flower(), print_cloth(), flat_screen(), rotary_screen(), inkjet_head(), heat_press().
 Layouts: wrap_label(), icon_cards(), table(), bars(). More icons: worker(), sun(), bulb(), coin(), recycle(), paper().
 Add new icons here when needed.
 """
@@ -534,3 +534,40 @@ def dye_tank(liquor=SKY, op=.4, inner="", w=200, h=170):
     """An open dye tank, centred on (0,0), filled with liquor. inner = SVG drawn in the bath."""
     return (f'<rect x="{-w/2}" y="{-h/2+30}" width="{w}" height="{h-30}" rx="8" fill="#fff"/><rect x="{-w/2}" y="{-h/2+30}" width="{w}" height="{h-30}" rx="8" fill="{liquor}" opacity="{op}"/>{inner}'
             f'<path d="M{-w/2},{-h/2} V{h/2-10} Q{-w/2},{h/2} {-w/2+10},{h/2} H{w/2-10} Q{w/2},{h/2} {w/2},{h/2-10} V{-h/2}" fill="none" stroke="{INK}" stroke-width="6" stroke-linecap="round"/>')
+
+def flower(petal=RED, centre=GOLD, leaf=None, r=20):
+    """A simple printed motif, centred on (0,0). Pass petal=None, centre=None or leaf=None to leave a colour out."""
+    s = ""
+    if leaf: s += f'<path d="M0,{r*.6} V{r*2.1}" stroke="{leaf}" stroke-width="{r*.22:.1f}"/><path d="M0,{r*1.75} q{r*.9},{-r*.9} {r*1.3},{-r*.2} q{-r*.5},{r*.7} {-r*1.3},{r*.2}z" fill="{leaf}"/>'
+    if petal: s += "".join(f'<circle cx="{r*.72*math.cos(a*math.pi*.4-math.pi/2):.1f}" cy="{r*.72*math.sin(a*math.pi*.4-math.pi/2):.1f}" r="{r*.52:.1f}" fill="{petal}"/>' for a in range(5))
+    return s + (f'<circle r="{r*.4:.1f}" fill="{centre}"/>' if centre else "")
+def print_cloth(ground="#fff", petal=RED, centre=GOLD, size=130, leaf=None):
+    """A swatch with a repeating flower print on a coloured ground."""
+    o = -size/2; q = size/4
+    s = f'<rect x="{o}" y="{o}" width="{size}" height="{size}" rx="4" fill="{ground}" stroke="{INK}" stroke-width="2" stroke-opacity=".5"/>'
+    return s + "".join(g(x, y, 1, flower(petal, centre, leaf, size*.125)) for x, y in ((-q, -q), (q, -q), (0, 0), (-q, q), (q, q)))
+def flat_screen(col=RED):
+    """A flat printing screen (frame + mesh) with a flower stencil and a squeegee pulling paste across."""
+    mesh = "".join(f'<path d="M{x},-52 V52" stroke="{GREY}" stroke-width="1" opacity=".5"/>' for x in range(-66, 67, 11)) + "".join(f'<path d="M-72,{y} H72" stroke="{GREY}" stroke-width="1" opacity=".5"/>' for y in range(-44, 45, 11))
+    return (f'<rect x="-84" y="-64" width="168" height="128" rx="6" fill="{BROWN}"/><rect x="-72" y="-52" width="144" height="104" fill="#eef3f7"/>{mesh}'
+            f'{g(26, 0, 1, flower(col, None, None, 30))}<rect x="-58" y="-48" width="18" height="96" rx="4" fill="{INK}"/><rect x="-40" y="-46" width="12" height="92" rx="4" fill="{col}"/>')
+def rotary_screen(col=DENIM, w=170, r=42):
+    """A rotary printing screen: a perforated cylinder seen from the side, with a flower stencil."""
+    dots = "".join(f'<circle cx="{x}" cy="{y}" r="1.6" fill="{INK}" opacity=".35"/>' for x in range(int(-w/2)+14, int(w/2)-6, 10) for y in range(-r+10, r-4, 10))
+    return (f'<rect x="{-w/2-20}" y="-7" width="{w+40}" height="14" rx="5" fill="{INK}"/><rect x="{-w/2}" y="{-r}" width="{w}" height="{2*r}" fill="#dfe4ea" stroke="{GREY}" stroke-width="3"/>{dots}'
+            + "".join(g(x, 0, 1, flower(col, None, None, 20)) for x in (-w*.28, 0, w*.28))
+            + f'<rect x="{-w/2-6}" y="{-r-4}" width="12" height="{2*r+8}" rx="5" fill="{BROWN}"/><rect x="{w/2-6}" y="{-r-4}" width="12" height="{2*r+8}" rx="5" fill="{BROWN}"/>')
+def inkjet_head():
+    """An inkjet print head on a rail, dropping tiny drops of four inks (cyan, magenta, yellow, black)."""
+    cols = ("#19a3d8", "#d6307f", "#f0c419", INK)
+    s = f'<rect x="-90" y="-62" width="180" height="10" rx="5" fill="{GREY}"/><rect x="-52" y="-72" width="104" height="58" rx="8" fill="{DENIM}"/>'
+    for k, c in enumerate(cols):
+        x = -36 + k*24
+        s += f'<rect x="{x-8}" y="-62" width="16" height="30" rx="3" fill="{c}" stroke="#fff" stroke-width="2"/>' + "".join(f'<circle cx="{x+(j%2)*5-2}" cy="{-2+j*13}" r="3.6" fill="{c}"/>' for j in range(4))
+    return s
+def heat_press():
+    """A heat press: hot top plate, printed paper, fabric and bottom plate, with arrows of heat going down."""
+    s = f'<rect x="-10" y="-84" width="20" height="26" fill="{GREY}"/><rect x="-80" y="-60" width="160" height="26" rx="6" fill="{RED}"/>'
+    s += "".join(f'<path d="M{x},-28 q6,6 0,12 t0,12" fill="none" stroke="{RED}" stroke-width="4" stroke-linecap="round"/>' for x in (-54, -18, 18, 54))
+    s += f'<rect x="-74" y="4" width="148" height="10" fill="#fff" stroke="{INK}" stroke-width="2"/>' + "".join(f'<rect x="{x}" y="14" width="22" height="6" fill="{c}"/>' for x, c in ((-62, RED), (-28, GOLD), (6, GREEN), (40, DENIM)))
+    return s + f'<rect x="-74" y="28" width="148" height="12" fill="#cfe3f3" stroke="{INK}" stroke-width="2"/><rect x="-84" y="46" width="168" height="16" rx="4" fill="{INK}"/>'
