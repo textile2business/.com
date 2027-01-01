@@ -13,7 +13,7 @@ needle(), scissors(), box(), magnifier(), tag(), roll(), map_pin(), tree(), barr
 bale(), gin(), seed(), bottle(), cow(), fibre(), jute(), hank(), stem_section(), chips(), rollers(), pulp(), bath(),
 card_drum(), sliver_can(), bobbin(), twisted(), ply(), strand(), yarn_type(),
 beam(), harness(), reed(), shuttle(), plain_weave(),
-weave(), float_line(), weft_loops(), warp_loops(), latch_needle(), stitches(), fuzz(), needle_yarn(), loopback(), balance(), range_bars(), jeans(), indigo_yarn(), flame(), cloth(), ribbon_fibre(), tuft(), check_cloth(), heather(), dye_tank(), flower(), print_cloth(), flat_screen(), rotary_screen(), inkjet_head(), heat_press().
+weave(), float_line(), weft_loops(), warp_loops(), latch_needle(), stitches(), fuzz(), needle_yarn(), loopback(), balance(), range_bars(), jeans(), indigo_yarn(), flame(), cloth(), ribbon_fibre(), tuft(), check_cloth(), heather(), dye_tank(), flower(), print_cloth(), flat_screen(), rotary_screen(), inkjet_head(), heat_press(), woven_side(), pile_side(), crease_cloth().
 Layouts: wrap_label(), icon_cards(), table(), bars(). More icons: worker(), sun(), bulb(), coin(), recycle(), paper().
 Add new icons here when needed.
 """
@@ -571,3 +571,22 @@ def heat_press():
     s += "".join(f'<path d="M{x},-28 q6,6 0,12 t0,12" fill="none" stroke="{RED}" stroke-width="4" stroke-linecap="round"/>' for x in (-54, -18, 18, 54))
     s += f'<rect x="-74" y="4" width="148" height="10" fill="#fff" stroke="{INK}" stroke-width="2"/>' + "".join(f'<rect x="{x}" y="14" width="22" height="6" fill="{c}"/>' for x, c in ((-62, RED), (-28, GOLD), (6, GREEN), (40, DENIM)))
     return s + f'<rect x="-74" y="28" width="148" height="12" fill="#cfe3f3" stroke="{INK}" stroke-width="2"/><rect x="-84" y="46" width="168" height="16" rx="4" fill="{INK}"/>'
+def woven_side(n=7, pitch=30, r=9, warp=DENIM, weft=GOLD, flat=1.0):
+    """Woven fabric cut open and seen from the side, centred on (0,0): round weft ends with one warp yarn waving over and under.
+    A small pitch shows a shorter, tighter fabric. flat below 1 presses the yarns flatter."""
+    x0 = -(n-1)*pitch/2; a = (r+5)*flat
+    d = f"M{x0-pitch/2:.1f},0" + "".join(f" Q{x0+k*pitch:.1f},{(-2*a if k%2 else 2*a):.1f} {x0+k*pitch+pitch/2:.1f},0" for k in range(n))
+    s = "".join(f'<ellipse cx="{x0+k*pitch:.1f}" cy="0" rx="{r/flat**.5:.1f}" ry="{r*flat:.1f}" fill="{weft}" stroke="{BROWN}" stroke-width="2"/>' for k in range(n))
+    return s + f'<path d="{d}" fill="none" stroke="{warp}" stroke-width="{6 if flat == 1 else 4.5}" stroke-linecap="round"/>'
+def pile_side(lo, hi, n=40, W=190, lean=10, base=DENIM, hair=SKY, seed=4):
+    """Fabric from the side with fibre ends standing up between lo and hi px tall. The fabric surface is at y=0, centred on x=0."""
+    import random; q = random.Random(seed); s = ""
+    for k in range(n):
+        x = -W/2 + 5 + k*(W-10)/max(n-1, 1); h = q.uniform(lo, hi); e = q.uniform(-lean, lean)
+        s += f'<path d="M{x:.1f},2 Q{x-e*.4:.1f},{-h*.5:.1f} {x+e:.1f},{-h:.1f}" fill="none" stroke="{hair}" stroke-width="2.4" stroke-linecap="round"/>'
+    return s + f'<rect x="{-W/2}" y="0" width="{W}" height="20" rx="6" fill="{base}"/>'
+def crease_cloth(col="#dfe9f4", creased=True):
+    """A flat square of cloth, with or without creases."""
+    s = f'<rect x="-60" y="-55" width="120" height="110" rx="8" fill="{col}" stroke="{DENIM}" stroke-width="4"/>'
+    if creased: s += f'<path d="M-50,-30 L-14,-10 L8,-38 M-40,34 L-6,8 L26,24 L50,-4 M-14,-10 L-6,8 M26,24 L30,46" fill="none" stroke="{DENIM}" stroke-width="3" opacity=".7"/>'
+    return s
