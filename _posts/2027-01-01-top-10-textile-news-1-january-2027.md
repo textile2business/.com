@@ -7,6 +7,7 @@ summary: "India keeps cotton imports duty-free until the end of June, France bri
 hero_topics: [cotton, sustainability, chemicals-compliance]
 hero: /assets/news/headers/2027-01-01-top-10-textile-news-1-january-2027.jpg
 hero_alt: "Textile2Business header for Top 10 textile and garment news: 1 January 2027"
+image: /assets/social/2027-01-01-top-10-textile-news-1-january-2027.jpg
 ---
 Here are the ten stories we think matter most to textile and garment businesses today. Each one is a short summary in our own words, with a link to the original report so you can read more.
 
