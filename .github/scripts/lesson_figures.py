@@ -13,7 +13,7 @@ needle(), scissors(), box(), magnifier(), tag(), roll(), map_pin(), tree(), barr
 bale(), gin(), seed(), bottle(), cow(), fibre(), jute(), hank(), stem_section(), chips(), rollers(), pulp(), bath(),
 card_drum(), sliver_can(), bobbin(), twisted(), ply(), strand(), yarn_type(),
 beam(), harness(), reed(), shuttle(), plain_weave(),
-weave(), float_line(), weft_loops(), warp_loops(), latch_needle(), stitches(), fuzz(), needle_yarn(), loopback(), balance(), range_bars(), jeans(), indigo_yarn(), flame(), cloth(), ribbon_fibre(), tuft(), check_cloth(), heather(), dye_tank(), flower(), print_cloth(), flat_screen(), rotary_screen(), inkjet_head(), heat_press(), woven_side(), pile_side(), crease_cloth().
+weave(), float_line(), weft_loops(), warp_loops(), latch_needle(), stitches(), fuzz(), needle_yarn(), loopback(), balance(), range_bars(), jeans(), indigo_yarn(), flame(), cloth(), ribbon_fibre(), tuft(), check_cloth(), heather(), dye_tank(), flower(), print_cloth(), flat_screen(), rotary_screen(), inkjet_head(), heat_press(), woven_side(), pile_side(), crease_cloth(), web_side(), fibre_web(), face_mask(), seat_belt(), road_layers(), car(), tent(), air_filter(), stadium().
 Layouts: wrap_label(), icon_cards(), table(), bars(). More icons: worker(), sun(), bulb(), coin(), recycle(), paper().
 Add new icons here when needed.
 """
@@ -590,3 +590,42 @@ def crease_cloth(col="#dfe9f4", creased=True):
     s = f'<rect x="-60" y="-55" width="120" height="110" rx="8" fill="{col}" stroke="{DENIM}" stroke-width="4"/>'
     if creased: s += f'<path d="M-50,-30 L-14,-10 L8,-38 M-40,34 L-6,8 L26,24 L50,-4 M-14,-10 L-6,8 M26,24 L30,46" fill="none" stroke="{DENIM}" stroke-width="3" opacity=".7"/>'
     return s
+
+def fibre_web(W=200, H=60, n=40, col=SKY, w=3, seed=3, length=70):
+    """A loose web of fibres lying in all directions inside a W x H box centred on (0,0). Small w and large n give a fine, dense web."""
+    import random; q = random.Random(seed); s = ""
+    for k in range(n):
+        a = q.uniform(-.5, .5) if H < W/2 else q.uniform(0, math.pi); dx, dy = length/2*math.cos(a), length/2*math.sin(a)
+        mx, my = max(0, W/2-abs(dx)), max(0, H/2-abs(dy)); x, y, b = q.uniform(-mx, mx), q.uniform(-my, my), q.uniform(-10, 10)
+        dy = max(-H/2, min(H/2, dy))
+        s += f'<path d="M{x-dx:.1f},{y-dy:.1f} Q{x+b:.1f},{y-b:.1f} {x+dx:.1f},{y+dy:.1f}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>'
+    return s
+def web_side(loft=40, W=190, col=SKY, n=30, seed=3):
+    """A fibre web seen from the side, loft px thick: a big loft is an unbonded web, a small one a bonded fabric."""
+    return f'<rect x="{-W/2}" y="{-loft/2}" width="{W}" height="{loft}" rx="8" fill="{col}" opacity=".15"/>' + fibre_web(W-6, loft-4, n, col, 2.6, seed, 60)
+def face_mask(col="#cfe3f3"):
+    """A pleated disposable face mask with ear loops."""
+    return (f'<path d="M-62,-34 C-112,-40 -112,40 -62,34 M62,-34 C112,-40 112,40 62,34" fill="none" stroke="{GREY}" stroke-width="5"/>'
+            f'<path d="M-66,-44 Q0,-58 66,-44 V44 Q0,64 -66,44z" fill="{col}" stroke="{DENIM}" stroke-width="4"/>'
+            + "".join(f'<path d="M-64,{y} Q0,{y-6} 64,{y}" fill="none" stroke="{DENIM}" stroke-width="3" opacity=".6"/>' for y in (-18, 2, 22)))
+def seat_belt(col=DENIM):
+    """A strip of woven seat belt webbing with its metal tongue and red-button buckle."""
+    lines = "".join(f'<line x1="{x}" y1="-80" x2="{x}" y2="-6" stroke="#fff" stroke-width="2" opacity=".5"/>' for x in (-16, -8, 0, 8, 16))
+    return (f'<rect x="-24" y="-80" width="48" height="76" fill="{col}"/>{lines}<path d="M-34,-10 H34 V10 H16 V30 H-16 V10 H-34z" fill="{GREY}" stroke="{INK}" stroke-width="3"/>'
+            f'<rect x="-30" y="26" width="60" height="54" rx="8" fill="{INK}"/><rect x="-18" y="36" width="36" height="16" rx="4" fill="{RED}"/>')
+def road_layers():
+    """A road cut open: road surface, stones, a geotextile layer, soil."""
+    stones = "".join(f'<ellipse cx="{x}" cy="{y}" rx="12" ry="9" fill="{GREY}" stroke="{MUTED}" stroke-width="2"/>' for y in (-12, 6) for x in range(-66 + (y > 0)*8, 74, 26))
+    return f'<rect x="-84" y="-50" width="168" height="26" rx="4" fill="{INK}"/>' + "".join(f'<rect x="{x}" y="-40" width="26" height="5" fill="#fff"/>' for x in (-64, -13, 38)) + stones + f'<rect x="-84" y="18" width="168" height="9" fill="{SKY}"/><rect x="-84" y="27" width="168" height="38" rx="4" fill="{BROWN}"/>'
+def car(col=RED):
+    return (f'<path d="M-88,30 V4 Q-86,-8 -60,-10 L-34,-42 H28 L58,-10 Q88,-8 88,8 V30z" fill="{col}"/><path d="M-42,-10 L-26,-32 H-6 V-10z M4,-10 V-32 H24 L42,-10z" fill="#e6f3fb"/>'
+            + "".join(f'<circle cx="{x}" cy="32" r="18" fill="{INK}"/><circle cx="{x}" cy="32" r="7" fill="{GREY}"/>' for x in (-48, 48)))
+def tent(col=GREEN):
+    return f'<path d="M0,-56 L84,56 H-84z" fill="{col}"/><path d="M0,-20 L26,56 H-26z" fill="{INK}" opacity=".7"/><line x1="0" y1="-66" x2="0" y2="-50" stroke="{BROWN}" stroke-width="6"/>'
+def air_filter(col=SKY):
+    """A pleated filter panel in a frame, with air arrows left out."""
+    return f'<rect x="-66" y="-54" width="132" height="108" rx="6" fill="#fff" stroke="{INK}" stroke-width="7"/>' + "".join(f'<path d="M{x},-44 l8,8 l-8,8 l8,8 l-8,8 l8,8 l-8,8 l8,8 l-8,8 l8,8 l-8,8" fill="none" stroke="{col}" stroke-width="5"/>' for x in range(-52, 50, 16))
+def stadium(col=DENIM):
+    """A building with a light fabric (membrane) roof held by masts."""
+    return (f'<rect x="-76" y="10" width="152" height="46" fill="{TAN}"/>' + "".join(f'<rect x="{x}" y="24" width="18" height="32" fill="{BROWN}"/>' for x in (-58, -9, 40))
+            + f'<path d="M-90,12 Q-60,-6 -45,-50 Q-25,-8 0,-8 Q25,-8 45,-50 Q60,-6 90,12z" fill="#fff" stroke="{col}" stroke-width="5" stroke-linejoin="round"/>')
