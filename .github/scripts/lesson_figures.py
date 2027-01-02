@@ -14,7 +14,8 @@ bale(), gin(), seed(), bottle(), cow(), fibre(), jute(), hank(), stem_section(),
 card_drum(), sliver_can(), bobbin(), twisted(), ply(), strand(), yarn_type(),
 beam(), harness(), reed(), shuttle(), plain_weave(),
 weave(), float_line(), weft_loops(), warp_loops(), latch_needle(), stitches(), fuzz(), needle_yarn(), loopback(), balance(), range_bars(), jeans(), indigo_yarn(), flame(), cloth(), ribbon_fibre(), tuft(), check_cloth(), heather(), dye_tank(), flower(), print_cloth(), flat_screen(), rotary_screen(), inkjet_head(), heat_press(), woven_side(), pile_side(), crease_cloth(), web_side(), fibre_web(), face_mask(), seat_belt(), road_layers(), car(), tent(), air_filter(), stadium().
-Layouts: wrap_label(), icon_cards(), table(), bars(). More icons: worker(), sun(), bulb(), coin(), recycle(), paper().
+Layouts: wrap_label(), icon_cards(), table(), bars(). More icons: worker(), sun(), bulb(), coin(), recycle(), paper(), chip(), camera(), phone(), moth(), spider_web(), spider(), robot_arm(), handkerchief(), speech().
+AI course layouts: meter() for the Reality Meter, hero() for dark opening pictures.
 Add new icons here when needed.
 """
 import math, os
@@ -629,3 +630,59 @@ def stadium(col=DENIM):
     """A building with a light fabric (membrane) roof held by masts."""
     return (f'<rect x="-76" y="10" width="152" height="46" fill="{TAN}"/>' + "".join(f'<rect x="{x}" y="24" width="18" height="32" fill="{BROWN}"/>' for x in (-58, -9, 40))
             + f'<path d="M-90,12 Q-60,-6 -45,-50 Q-25,-8 0,-8 Q25,-8 45,-50 Q60,-6 90,12z" fill="#fff" stroke="{col}" stroke-width="5" stroke-linejoin="round"/>')
+
+# ---- AI in textiles icons (course ai-future-textiles) ----
+def chip(col=DENIM, t="AI"):
+    """A computer chip with a short word on it."""
+    pins = "".join(f'<rect x="{x-5}" y="-76" width="10" height="152" fill="{GREY}"/><rect x="-76" y="{x-5}" width="152" height="10" fill="{GREY}"/>' for x in (-36, -12, 12, 36))
+    return pins + f'<rect x="-58" y="-58" width="116" height="116" rx="14" fill="{col}"/><rect x="-42" y="-42" width="84" height="84" rx="8" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>' + label(0, 15, t, 42, 800, "#fff")
+def camera(col=INK):
+    return f'<rect x="-70" y="-38" width="140" height="92" rx="14" fill="{col}"/><rect x="-28" y="-58" width="56" height="26" rx="6" fill="{col}"/><circle cx="0" cy="8" r="34" fill="#fff"/><circle cx="0" cy="8" r="25" fill="{SKY}"/><circle cx="-8" cy="0" r="8" fill="#fff"/><circle cx="52" cy="-22" r="6" fill="{RED}"/>'
+def phone(inner="", col=INK): return f'<rect x="-46" y="-80" width="92" height="160" rx="14" fill="{col}"/><rect x="-38" y="-64" width="76" height="124" rx="4" fill="#eef6fc"/><circle cx="0" cy="70" r="5" fill="{GREY}"/>{inner}'
+def moth(col="#a08a66"):
+    return f'<path d="M0,-6 C-26,-44 -74,-36 -66,2 C-60,26 -22,24 0,10z" fill="{col}"/><path d="M0,-6 C26,-44 74,-36 66,2 C60,26 22,24 0,10z" fill="{col}"/><circle cx="-38" cy="-8" r="8" fill="#6d5a3d"/><circle cx="38" cy="-8" r="8" fill="#6d5a3d"/><ellipse cx="0" cy="8" rx="9" ry="30" fill="#6d5a3d"/><path d="M-3,-20 Q-12,-42 -24,-46 M3,-20 Q12,-42 24,-46" stroke="#6d5a3d" stroke-width="4" fill="none"/>'
+def spider_web(col=GREY, r=90):
+    pt = lambda a, d: (d*math.cos(a*math.pi/4), d*math.sin(a*math.pi/4))
+    s = "".join(f'<line x1="0" y1="0" x2="{pt(a,r)[0]:.0f}" y2="{pt(a,r)[1]:.0f}" stroke="{col}" stroke-width="3"/>' for a in range(8))
+    for d in (.28, .52, .76, .96):
+        q = [pt(a, r*d) for a in range(9)]; path = f"M{q[0][0]:.0f},{q[0][1]:.0f}"
+        for a in range(8): c = pt(a+.5, r*d*.78); path += f" Q{c[0]:.0f},{c[1]:.0f} {q[a+1][0]:.0f},{q[a+1][1]:.0f}"
+        s += f'<path d="{path}" fill="none" stroke="{col}" stroke-width="3"/>'
+    return s
+def spider(col=INK):
+    legs = "".join(f'<path d="M0,0 Q{sx*34},{y-18} {sx*52},{y+14}" stroke="{col}" stroke-width="5" fill="none"/>' for sx in (-1, 1) for y in (-26, -8, 10, 28))
+    return legs + f'<ellipse cx="0" cy="14" rx="22" ry="28" fill="{col}"/><circle cx="0" cy="-20" r="15" fill="{col}"/><circle cx="-5" cy="-24" r="3" fill="#fff"/><circle cx="5" cy="-24" r="3" fill="#fff"/>'
+def robot_arm(col=GOLD):
+    """A robot arm reaching to the right; the gripper hangs at about (70,-8)."""
+    return (f'<rect x="-86" y="58" width="84" height="22" rx="6" fill="{GREY}"/><path d="M-44,58 L-62,-30" stroke="{col}" stroke-width="26" stroke-linecap="round"/><path d="M-62,-30 L40,-66" stroke="{col}" stroke-width="22" stroke-linecap="round"/><path d="M40,-66 L70,-34" stroke="{col}" stroke-width="16" stroke-linecap="round"/>'
+            f'<circle cx="-44" cy="56" r="15" fill="#fff" stroke="{col}" stroke-width="7"/><circle cx="-62" cy="-30" r="15" fill="#fff" stroke="{col}" stroke-width="7"/><circle cx="40" cy="-66" r="12" fill="#fff" stroke="{col}" stroke-width="6"/><path d="M52,-8 V-22 Q70,-44 88,-22 V-8" fill="none" stroke="{GREY}" stroke-width="9" stroke-linecap="round"/>')
+def handkerchief(col="#fff", dot=RED):
+    """A soft cloth held by its top point, hanging in folds from (0,-60)."""
+    return f'<path d="M0,-60 C-10,-20 -58,20 -50,72 Q-38,58 -26,78 Q-12,60 0,82 Q12,60 26,78 Q40,58 52,70 C56,20 12,-20 0,-60z" fill="{col}" stroke="#b9b2a0" stroke-width="3"/><path d="M-4,-40 C-10,0 -30,30 -28,68 M3,-38 C4,10 2,40 2,72 M6,-36 C14,0 32,30 28,68" stroke="#b9b2a0" stroke-width="3" fill="none"/>' + "".join(f'<circle cx="{x}" cy="{y}" r="4" fill="{dot}"/>' for x, y in ((-18, 30), (14, 40), (-38, 56), (38, 54), (-8, 4)))
+def speech(t, w=220, h=70, col="#fff"): return f'<rect x="{-w/2}" y="{-h/2}" width="{w}" height="{h}" rx="16" fill="{col}"/><path d="M{-w/2+34},{h/2-2} l-10,26 l34,-26z" fill="{col}"/>' + label(0, 9, t, 24, 800)
+
+NIGHT = "#0e2444"
+METER = [("On a computer", "Only a model or a design"), ("In a lab", "Shown to work in tests"), ("In a trial", "Real users, small scale"), ("At work", "Used in ordinary business"), ("Everywhere", "Nobody notices it")]
+METER_COL = ["#9aa1ad", SKY, GOLD, GREEN, DENIM]
+def meter(level, heading, good, missing):
+    """Reality Meter. level 1-5 (0 = show the scale only), then what is proven and what is missing."""
+    s = title("The Reality Meter", heading)
+    for k, (t, sub) in enumerate(METER):
+        x = 40 + k*226; on = level == 0 or k < level; here = k+1 == level
+        s += f'<rect x="{x}" y="150" width="216" height="{190 if level else 330}" rx="14" fill="{METER_COL[k] if on else "#e6e0d0"}"' + (f' stroke="{INK}" stroke-width="6"' if here else "") + '/>'
+        f = "#fff" if on and k != 2 else INK; f = f if on else MUTED
+        s += label(x+108, 222 if level else 250, k+1, 62, 800, f) + label(x+108, 270 if level else 320, t, 23, 800, f) + wrap_label(x+108, 300 if level else 360, sub, 196, 17 if level else 20, 600, f)
+    if level:
+        x = 40 + (level-1)*226 + 108
+        s += f'<path d="M{x-18},372 L{x+18},372 L{x},348z" fill="{INK}"/>'
+        for xx, t, txt, c in ((40, "What is proven", good, GREEN), (611, "What is missing", missing, RED)):
+            s += card(xx, 378, 549, 200, top=c) + label(xx+26, 424, t, 24, 800, c, "start") + wrap_label(xx+26, 462, txt, 500, 21, 600, INK, "start", 1.4)
+    else: s += label(600, 545, "It shows how far an idea has travelled. It does not say if the idea is good.", 23, 800)
+    return s
+def hero(n, big, art):
+    """Dark opening picture: clue number and a big question on the left, art (drawn around 0,0) on the right."""
+    lines = "".join(label(64, 250+k*76, t, 64, 800, "#fff", "start") for k, t in enumerate(big))
+    thread = f'<path d="M0,560 C180,500 300,620 480,560 S760,470 900,560 S1120,600 1200,540" fill="none" stroke="{GOLD}" stroke-width="5"/>'
+    return (f'<rect width="1200" height="675" fill="{NIGHT}"/><circle cx="890" cy="310" r="245" fill="#173a69"/>{thread}'
+            f'<rect x="64" y="112" width="{150 if n < 10 else 166}" height="46" rx="23" fill="{GOLD}"/>' + label(139 if n < 10 else 147, 144, f"CLUE {n}", 25, 800) + lines
+            + label(64, 250+len(big)*76+2, "The Thinking Thread", 26, 700, "#9fd0ef", "start") + g(890, 310, 1, art))
