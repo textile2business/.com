@@ -3,7 +3,7 @@ title: "The hands behind the thread: AI, jobs and dignity"
 course: ai-future-textiles
 lesson: 11
 youtube: ""
-duration: "7 min"
+duration: "8 min"
 image: /assets/learn/ai-future-textiles/11-hero.jpg
 image_alt: "A garment worker and a robot arm side by side"
 summary: "How many garment jobs are at risk, who loses first, and what is a fair way to bring AI into a factory? The most important lesson in the course."

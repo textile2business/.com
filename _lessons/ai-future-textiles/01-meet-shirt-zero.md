@@ -3,7 +3,7 @@ title: "Meet Shirt Zero: a T-shirt from 2035"
 course: ai-future-textiles
 lesson: 1
 youtube: ""
-duration: "6 min"
+duration: "7 min"
 image: /assets/learn/ai-future-textiles/01-hero.jpg
 image_alt: "A white T-shirt with an AI chip on the chest"
 summary: "Meet the imaginary T-shirt that guides this course, learn the four jobs AI can do in textiles, and get the Reality Meter that separates fact from hype."

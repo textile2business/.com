@@ -3,7 +3,7 @@ title: "The colour that lies"
 course: ai-future-textiles
 lesson: 5
 youtube: ""
-duration: "6 min"
+duration: "7 min"
 image: /assets/learn/ai-future-textiles/05-hero.jpg
 image_alt: "One cloth, dark where it is wet and light where it is dry"
 summary: "Wet fabric never shows its true colour. See how AI predicts the dry shade before the dyeing is finished, and try the same experiment with a cotton cloth and a glass of water."

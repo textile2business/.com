@@ -3,7 +3,7 @@ title: "The second life: teaching machines to read old clothes"
 course: ai-future-textiles
 lesson: 10
 youtube: ""
-duration: "7 min"
+duration: "8 min"
 image: /assets/learn/ai-future-textiles/10-hero.jpg
 image_alt: "A camera shines light on an old T-shirt next to a recycling symbol"
 summary: "Light can read what a garment is made of, and AI helped design an enzyme that eats plastic. So why is a famous sorting plant up for sale? The surprising truth about recycling."

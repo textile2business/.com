@@ -3,7 +3,7 @@ title: "The machine that never blinks"
 course: ai-future-textiles
 lesson: 6
 youtube: ""
-duration: "6 min"
+duration: "7 min"
 image: /assets/learn/ai-future-textiles/06-hero.jpg
 image_alt: "A camera finds a red fault line in a striped knitted fabric"
 summary: "AI cameras inside knitting machines already work in Bangladesh. Learn how they catch a fault in seconds, which numbers to trust, and how to test your own eyes."

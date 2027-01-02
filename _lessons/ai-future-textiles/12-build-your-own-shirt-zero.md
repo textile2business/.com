@@ -3,7 +3,7 @@ title: "Build your own Shirt Zero: a 90-day AI plan"
 course: ai-future-textiles
 lesson: 12
 youtube: ""
-duration: "7 min"
+duration: "8 min"
 image: /assets/learn/ai-future-textiles/12-hero.jpg
 image_alt: "A page from a notebook with a drawing of a 2035 T-shirt"
 summary: "Bring everything together: see which ideas are ready, learn to spot AI hype in one minute, and write a 90-day AI plan for your factory, shop or studies."

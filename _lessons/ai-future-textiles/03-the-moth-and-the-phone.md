@@ -3,7 +3,7 @@ title: "The moth, the phone and the cotton field"
 course: ai-future-textiles
 lesson: 3
 youtube: ""
-duration: "6 min"
+duration: "7 min"
 image: /assets/learn/ai-future-textiles/03-hero.jpg
 image_alt: "A cotton boll beside a phone that has found a moth and says wait"
 summary: "A phone app can count moths in a trap and advise a cotton farmer when to spray. We look at how it works, and at the honest, mixed results."

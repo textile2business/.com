@@ -3,7 +3,7 @@ title: "The shirt that nobody bought"
 course: ai-future-textiles
 lesson: 9
 youtube: ""
-duration: "6 min"
+duration: "7 min"
 image: /assets/learn/ai-future-textiles/09-hero.jpg
 image_alt: "Six T-shirts on display, five grey and one green"
 summary: "Some new clothes are destroyed without ever being worn. Can AI predict what people will buy? Play the forecasting game and find out why the future is so hard to guess."

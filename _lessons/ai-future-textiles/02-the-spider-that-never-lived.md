@@ -3,7 +3,7 @@ title: "The spider that never lived: can AI invent a fibre?"
 course: ai-future-textiles
 lesson: 2
 youtube: ""
-duration: "6 min"
+duration: "7 min"
 image: /assets/learn/ai-future-textiles/02-hero.jpg
 image_alt: "A spider in its web with an AI chip"
 summary: "AI language models can now write new spider silk proteins. Find out how it works, and why a design on a screen is still a long way from a T-shirt."

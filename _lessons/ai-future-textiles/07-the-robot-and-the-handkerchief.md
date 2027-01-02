@@ -3,7 +3,7 @@ title: "The robot and the handkerchief"
 course: ai-future-textiles
 lesson: 7
 youtube: ""
-duration: "7 min"
+duration: "8 min"
 image: /assets/learn/ai-future-textiles/07-hero.jpg
 image_alt: "A robot arm tries to pick up a soft handkerchief"
 summary: "Robots build cars, so why can't they easily sew a T-shirt? See three clever ways engineers are attacking the problem, and the real results so far."

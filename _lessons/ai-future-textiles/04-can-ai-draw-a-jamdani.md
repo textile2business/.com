@@ -3,7 +3,7 @@ title: "Can AI draw a Jamdani?"
 course: ai-future-textiles
 lesson: 4
 youtube: ""
-duration: "7 min"
+duration: "8 min"
 image: /assets/learn/ai-future-textiles/04-hero.jpg
 image_alt: "A rough pencil sketch becomes a geometric woven motif"
 summary: "Bangladeshi researchers taught an AI to finish Jamdani motifs, and MIT taught one to read knitting from a photo. So who is the designer now?"

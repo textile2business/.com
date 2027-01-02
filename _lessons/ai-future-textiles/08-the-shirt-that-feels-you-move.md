@@ -3,7 +3,7 @@ title: "The shirt that feels you move"
 course: ai-future-textiles
 lesson: 8
 youtube: ""
-duration: "6 min"
+duration: "7 min"
 image: /assets/learn/ai-future-textiles/08-hero.jpg
 image_alt: "A T-shirt with glowing sensor fibres along its sides"
 summary: "MIT researchers put a tiny computer inside a washable fibre. Learn how four simple fibres become clever together, and what a shirt should never be allowed to know."
