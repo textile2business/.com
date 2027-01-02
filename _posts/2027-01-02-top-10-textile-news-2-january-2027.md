@@ -7,6 +7,7 @@ summary: "Asia to Europe shipping costs are up 53% since late November, Indian c
 hero_topics: [shipping-exports, cotton, trade-tariffs]
 hero: /assets/news/headers/2027-01-02-top-10-textile-news-2-january-2027.jpg
 hero_alt: "Textile2Business header for Top 10 textile and garment news: 2 January 2027"
+image: /assets/social/2027-01-02-top-10-textile-news-2-january-2027.jpg
 ---
 Here are the ten stories we think matter most to textile and garment businesses today. Each one is a short summary in our own words, with a link to the original report so you can read more.
 
